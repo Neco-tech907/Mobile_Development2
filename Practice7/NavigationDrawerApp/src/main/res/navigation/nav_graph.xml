@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/shelvesFragment">
+
+    <fragment
+        android:id="@+id/shelvesFragment"
+        android:name="ru.mirea.ivanovrr.navigationdrawerapp.ShelvesFragment"
+        android:label="@string/nav_shelves" />
+
+    <fragment
+        android:id="@+id/authorsFragment"
+        android:name="ru.mirea.ivanovrr.navigationdrawerapp.AuthorsFragment"
+        android:label="@string/nav_authors" />
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="ru.mirea.ivanovrr.navigationdrawerapp.AboutFragment"
+        android:label="@string/nav_about" />
+</navigation>

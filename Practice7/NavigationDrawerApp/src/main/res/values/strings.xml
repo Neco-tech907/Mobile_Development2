@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Читальня</string>
+    <string name="nav_shelves">Полки</string>
+    <string name="nav_authors">Авторы</string>
+    <string name="nav_about">О приложении</string>
+    <string name="header_title">Читальня</string>
+    <string name="header_subtitle">Домашняя библиотека</string>
+    <string name="header_student">Иванов Раул · БСБО-09-23</string>
+    <string name="shelves_title">Мои полки</string>
+    <string name="shelves_hint">Разделы открываются из боковой шторки.</string>
+    <string name="shelf_done">Прочитано</string>
+    <string name="shelf_done_meta">12 книг</string>
+    <string name="shelf_now">Читаю</string>
+    <string name="shelf_now_meta">Мастер и Маргарита · Идиот</string>
+    <string name="shelf_want">Хочу прочитать</string>
+    <string name="shelf_want_meta">5 книг</string>
+    <string name="authors_title">Авторы</string>
+    <string name="authors_hint">Книги с полок «Читаю» и «Хочу прочитать».</string>
+    <string name="author_1">Михаил Булгаков</string>
+    <string name="author_1_meta">Мастер и Маргарита</string>
+    <string name="author_2">Фёдор Достоевский</string>
+    <string name="author_2_meta">Идиот</string>
+    <string name="author_3">Лев Толстой</string>
+    <string name="author_3_meta">Анна Каренина</string>
+    <string name="author_4">Антон Чехов</string>
+    <string name="author_4_meta">Рассказы</string>
+    <string name="about_title">О приложении</string>
+    <string name="about_body">Читальня — учебный модуль практики 7. Навигация сделана через Navigation Component и Navigation Drawer. Кнопка Back закрывает открытую шторку.</string>
+</resources>

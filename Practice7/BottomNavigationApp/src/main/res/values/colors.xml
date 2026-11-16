@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1B3A4B</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="accent">#E8A838</color>
+    <color name="background">#F4F7FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1A2332</color>
+    <color name="text_secondary">#5C6B7A</color>
+    <color name="map_park">#6E9B78</color>
+    <color name="map_water">#6E9BB8</color>
+    <color name="map_hills">#8E9AAB</color>
+</resources>

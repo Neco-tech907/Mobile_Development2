@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/routesFragment">
+
+    <fragment
+        android:id="@+id/routesFragment"
+        android:name="ru.mirea.ivanovrr.bottomnavigationapp.RoutesFragment"
+        android:label="@string/nav_routes" />
+
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="ru.mirea.ivanovrr.bottomnavigationapp.MapFragment"
+        android:label="@string/nav_map" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="ru.mirea.ivanovrr.bottomnavigationapp.ProfileFragment"
+        android:label="@string/nav_profile" />
+</navigation>

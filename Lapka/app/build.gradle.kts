@@ -53,6 +53,10 @@ dependencies {
     implementation(libs.recyclerview)
     // фото приютов и питомцев по URL
     implementation(libs.picasso)
+
+    // практика 7: граф навигации и нижнее меню
+    implementation(libs.navigation.fragment)
+    implementation(libs.navigation.ui)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

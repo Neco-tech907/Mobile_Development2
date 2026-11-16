@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Городские маршруты</string>
+    <string name="nav_routes">Маршруты</string>
+    <string name="nav_map">Карта</string>
+    <string name="nav_profile">Профиль</string>
+    <string name="routes_title">Маршруты выходного дня</string>
+    <string name="routes_hint">Нижнее меню переключает список, схему района и профиль.</string>
+    <string name="route_1_name">Набережная</string>
+    <string name="route_1_meta">4,2 км · 50 минут · лёгкий</string>
+    <string name="route_2_name">Парк Горького</string>
+    <string name="route_2_meta">6,8 км · 1 час 20 минут · средний</string>
+    <string name="route_3_name">Воробьёвы горы</string>
+    <string name="route_3_meta">9,1 км · 2 часа · сложный</string>
+    <string name="route_4_name">Центр</string>
+    <string name="route_4_meta">3,4 км · 45 минут · лёгкий</string>
+    <string name="map_title">Схема района</string>
+    <string name="map_hint">Учебная карта без Google Maps. Жёлтым отмечен маршрут «Набережная».</string>
+    <string name="map_park">Парк</string>
+    <string name="map_embankment">Набережная</string>
+    <string name="map_center">Центр</string>
+    <string name="map_hills">Воробьёвы</string>
+    <string name="map_you">Вы здесь · Набережная</string>
+    <string name="profile_letter">Р</string>
+    <string name="profile_name">Иванов Раул</string>
+    <string name="profile_group">БСБО-09-23</string>
+    <string name="profile_km">Пройдено 128 км</string>
+    <string name="profile_count">14 маршрутов</string>
+    <string name="profile_hint">Граф навигации связывает три раздела. Иконки и цвета заданы в ресурсах модуля.</string>
+</resources>

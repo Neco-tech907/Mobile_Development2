@@ -7,6 +7,5 @@
 - `Practice4` — ScrollViewApp, ListViewApp, RecyclerViewApp
 - `Practice5` — RetrofitApp
 - `Practice6` — FragmentApp, FragmentManagerApp, ResultApiFragmentApp
+- `Practice7` — BottomNavigationApp, NavigationDrawerApp
 - `reports` — отчёты и скриншоты
-
-Practice7 ещё не сделана.

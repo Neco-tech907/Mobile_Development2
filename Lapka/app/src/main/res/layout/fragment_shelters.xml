@@ -25,20 +25,6 @@
         android:textSize="14sp" />
 
     <Button
-        android:id="@+id/buttonOpenPets"
-        style="@style/Widget.Lapka.Button.Outlined"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/nav_pets" />
-
-    <Button
-        android:id="@+id/buttonOpenProfile"
-        style="@style/Widget.Lapka.Button.Accent"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/nav_profile" />
-
-    <Button
         android:id="@+id/buttonOpenLab"
         style="@style/Widget.Lapka.Button.Outlined"
         android:layout_width="match_parent"

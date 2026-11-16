@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/sheltersFragment">
+
+    <fragment
+        android:id="@+id/sheltersFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.SheltersFragment"
+        android:label="@string/nav_shelters" />
+
+    <fragment
+        android:id="@+id/petsFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.PetsFragment"
+        android:label="@string/nav_pets" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.ProfileFragment"
+        android:label="@string/nav_profile" />
+
+    <fragment
+        android:id="@+id/labFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.LabFragment"
+        android:label="@string/nav_lab" />
+
+    <fragment
+        android:id="@+id/shelterDetailsFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.ShelterDetailsFragment"
+        android:label="@string/nav_shelters">
+        <argument
+            android:name="name"
+            app:argType="string" />
+        <argument
+            android:name="type"
+            app:argType="string" />
+        <argument
+            android:name="address"
+            app:argType="string" />
+        <argument
+            android:name="phone"
+            app:argType="string" />
+        <argument
+            android:name="hours"
+            app:argType="string" />
+        <argument
+            android:name="image"
+            app:argType="string" />
+    </fragment>
+
+</navigation>

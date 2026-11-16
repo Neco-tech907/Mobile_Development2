@@ -39,7 +39,7 @@
     <string name="main_log_hint">Нажми кнопку — результат появится здесь</string>
 
     <string name="nav_shelters">Приюты</string>
-    <string name="nav_shelters_hint">Список из прошлого занятия. Нажатие открывает карточку, «Назад» возвращает к списку.</string>
+    <string name="nav_shelters_hint">Нижнее меню переключает разделы. Нажатие на приют открывает карточку.</string>
     <string name="nav_pets">Питомцы</string>
     <string name="nav_profile">Профиль</string>
     <string name="nav_lab">Проверка слоёв</string>

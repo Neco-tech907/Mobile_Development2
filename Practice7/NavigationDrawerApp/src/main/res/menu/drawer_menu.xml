@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/shelvesFragment"
+            android:icon="@drawable/ic_drawer_shelves"
+            android:title="@string/nav_shelves" />
+        <item
+            android:id="@+id/authorsFragment"
+            android:icon="@drawable/ic_drawer_authors"
+            android:title="@string/nav_authors" />
+        <item
+            android:id="@+id/aboutFragment"
+            android:icon="@drawable/ic_drawer_about"
+            android:title="@string/nav_about" />
+    </group>
+</menu>

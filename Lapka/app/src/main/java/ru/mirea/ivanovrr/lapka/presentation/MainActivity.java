@@ -4,18 +4,23 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
+import androidx.navigation.ui.NavigationUI;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import ru.mirea.ivanovrr.lapka.R;
 
 /**
- * Хост фрагментов. Стартовый экран — список приютов.
- * Профиль, питомцы, карточка и проверка слоёв кладутся в бэк-стек.
+ * Хост Navigation Component. Нижнее меню переключает приюты, питомцев и профиль.
+ * Карточка приюта и проверка слоёв открываются поверх и закрываются «Назад».
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -38,19 +43,17 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        if (savedInstanceState == null) {
-            getSupportFragmentManager().beginTransaction()
-                    .setReorderingAllowed(true)
-                    .add(R.id.fragmentContainer, new SheltersFragment())
-                    .commit();
-        }
-    }
-
-    void openFragment(Fragment fragment) {
-        getSupportFragmentManager().beginTransaction()
-                .setReorderingAllowed(true)
-                .replace(R.id.fragmentContainer, fragment)
-                .addToBackStack(null)
-                .commit();
+        NavHostFragment host = (NavHostFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.nav_host);
+        NavController navController = host.getNavController();
+        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+        NavigationUI.setupWithNavController(bottomNav, navController);
+        navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
+            int id = destination.getId();
+            boolean topLevel = id == R.id.sheltersFragment
+                    || id == R.id.petsFragment
+                    || id == R.id.profileFragment;
+            bottomNav.setVisibility(topLevel ? View.VISIBLE : View.GONE);
+        });
     }
 }
