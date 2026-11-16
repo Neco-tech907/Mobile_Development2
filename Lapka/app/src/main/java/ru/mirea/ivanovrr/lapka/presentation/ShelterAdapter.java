@@ -24,7 +24,16 @@ import ru.mirea.ivanovrr.lapka.domain.models.Shelter;
  */
 public class ShelterAdapter extends RecyclerView.Adapter<ShelterAdapter.ShelterViewHolder> {
 
+    public interface OnShelterClickListener {
+        void onShelterClick(Shelter shelter);
+    }
+
     private List<Shelter> items = new ArrayList<>();
+    private OnShelterClickListener listener;
+
+    public void setOnShelterClickListener(OnShelterClickListener listener) {
+        this.listener = listener;
+    }
 
     public void setItems(List<Shelter> shelters) {
         this.items = shelters == null ? new ArrayList<>() : shelters;
@@ -41,7 +50,7 @@ public class ShelterAdapter extends RecyclerView.Adapter<ShelterAdapter.ShelterV
 
     @Override
     public void onBindViewHolder(@NonNull ShelterViewHolder holder, int position) {
-        holder.bind(items.get(position));
+        holder.bind(items.get(position), listener);
     }
 
     @Override
@@ -67,7 +76,7 @@ public class ShelterAdapter extends RecyclerView.Adapter<ShelterAdapter.ShelterV
             hours = itemView.findViewById(R.id.textShelterHours);
         }
 
-        void bind(Shelter shelter) {
+        void bind(Shelter shelter, OnShelterClickListener listener) {
             name.setText(shelter.getName());
             type.setText(shelter.getType());
             address.setText(shelter.getAddress());
@@ -82,8 +91,14 @@ public class ShelterAdapter extends RecyclerView.Adapter<ShelterAdapter.ShelterV
                     .fit()
                     .centerCrop()
                     .into(photo);
-            itemView.setOnClickListener(v -> Toast.makeText(v.getContext(),
-                    shelter.getName() + "\n" + shelter.getPhone(), Toast.LENGTH_SHORT).show());
+            itemView.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onShelterClick(shelter);
+                    return;
+                }
+                Toast.makeText(v.getContext(),
+                        shelter.getName() + "\n" + shelter.getPhone(), Toast.LENGTH_SHORT).show();
+            });
         }
     }
 }

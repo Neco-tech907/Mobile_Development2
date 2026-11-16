@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Студент | Иванов Раул Рашадович БСБО-09-23 |
-| Учебный модуль | [`MovieProject/retrofitapp`](MovieProject/retrofitapp) · `ru.mirea.ivanovrr.retrofitapp` |
+| Учебный модуль | [`Practice5/RetrofitApp`](../Practice5/RetrofitApp) · `ru.mirea.ivanovrr.retrofitapp` |
 | Пакет своего приложения | `ru.mirea.ivanovrr.lapka` |
 
 ---
@@ -27,41 +27,31 @@
 
 | § | Задание | Где |
 |---|---------|-----|
-| 1 | Модуль `RetrofitApp`: GET todos с JSONPlaceholder, POJO, интерфейс, RecyclerView | [`MovieProject/retrofitapp`](MovieProject/retrofitapp) |
+| 1 | Модуль `RetrofitApp`: GET todos с JSONPlaceholder, POJO, интерфейс, RecyclerView | [`Practice5/RetrofitApp`](../Practice5/RetrofitApp) |
 | 1 (доп.) | PUT `/todos/{id}` при обновлении состояния CheckBox | `ApiService.updateTodo`, `MainActivity.updateTodo` |
 | 2 | Picasso: картинки в пункте списка, настройка параметров отображения | `TodoAdapter`, Spinner режимов, `CircleTransformation` |
-| Контрольное | Своё приложение: сущности из сети через Retrofit, ошибки, картинки Picasso | [`Lapka/`](Lapka/) · `NetworkApi`, `LapkaApi`, адаптеры |
+| Контрольное | Своё приложение: сущности из сети через Retrofit, ошибки, картинки Picasso | [`Lapka/`](../Lapka/) · `NetworkApi`, `LapkaApi`, адаптеры |
 
-Учебный модуль добавлен в `MovieProject` через **File → New → New Module → Phone & Tablet → Empty Views Activity**:
+Учебное приложение вынесено в отдельный проект `Practice5`, модуль `RetrofitApp`:
 
 ```
-MovieProject/
-├── app/ data/ domain/          — MovieProject с практик 1–3
-├── scrollviewapp/
-├── listviewapp/
-├── recyclerviewapp/            — практика 4
-└── retrofitapp/                — практика 5
+Practice5/
+└── RetrofitApp/
 ```
 
 ```kotlin
-rootProject.name = "MovieProject"
-include(":app")
-include(":data")
-include(":domain")
-include(":scrollviewapp")
-include(":listviewapp")
-include(":recyclerviewapp")
-include(":retrofitapp")
+rootProject.name = "Practice5"
+include(":RetrofitApp")
 ```
 
-Зависимости учебного модуля (`retrofitapp/build.gradle.kts` и каталог версий):
+Зависимости учебного модуля (`Practice5/RetrofitApp/build.gradle.kts` и каталог версий):
 
 ```kotlin
 // gradle/libs.versions.toml
 retrofit = "2.11.0"
 picasso = "2.8"
 
-// retrofitapp/build.gradle.kts
+// Practice5/RetrofitApp/build.gradle.kts
 implementation(libs.retrofit)
 implementation(libs.retrofit.converter.gson)
 implementation(libs.picasso)
@@ -534,7 +524,7 @@ JSON на GitHub: три места («Верный друг», «Лапки», 
 
 | Требование | Как сделано |
 |------------|-------------|
-| Модуль `RetrofitApp`, Empty Views Activity | `MovieProject/retrofitapp`, `include(":retrofitapp")` |
+| Модуль `RetrofitApp`, Empty Views Activity | `Practice5/RetrofitApp`, `include(":RetrofitApp")` |
 | Зависимости Retrofit + converter-gson, `INTERNET` | `libs.retrofit` 2.11.0, манифест модуля |
 | POJO Todo под JSONPlaceholder | `Todo` с `@SerializedName` / `@Expose` |
 | Интерфейс с `@GET("todos")` | `ApiService.getTodos()` |

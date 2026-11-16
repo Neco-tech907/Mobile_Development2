@@ -26,10 +26,10 @@
 
 | § | Задание | Где в репозитории |
 |---|---------|-------------------|
-| 1.1 | Диаграмма use case своего приложения | [`Lapka/Lapka_UseCase.drawio`](Lapka/Lapka_UseCase.drawio) |
-| 1.2 | Экраны и зоны ответственности слоёв | [`Lapka/Lapka_Screens_Layers.drawio`](Lapka/Lapka_Screens_Layers.drawio) |
-| 2 | Учебный проект любимого фильма + SharedPreferences | [`MovieProject/`](MovieProject/) |
-| 3 | Болванка своего приложения, use case + тестовые данные | [`Lapka/`](Lapka/) |
+| 1.1 | Диаграмма use case своего приложения | [`Lapka/Lapka_UseCase.drawio`](../Lapka/Lapka_UseCase.drawio) |
+| 1.2 | Экраны и зоны ответственности слоёв | [`Lapka/Lapka_Screens_Layers.drawio`](../Lapka/Lapka_Screens_Layers.drawio) |
+| 2 | Учебный проект любимого фильма + SharedPreferences | [`MovieProject/`](../MovieProject/) |
+| 3 | Болванка своего приложения, use case + тестовые данные | [`Lapka/`](../Lapka/) |
 
 На весь курс в приложение заложены: вход и регистрация, обращение к JSON-сервису, локальная БД, список сущностей с картинками, страница сущности, разный функционал у гостя и пользователя, модель TensorFlow Lite. **В этой работе** сделаны проектирование и каркас. Реальные Retrofit, Room и `.tflite` — предмет следующих занятий.
 
@@ -555,7 +555,7 @@ private final List<Pet> pets = new ArrayList<>(Arrays.asList(
                 "Малышка из последнего помёта, с документами.")));
 ```
 
-Три организации и пять животных целиком — в [`ShelterRepositoryImpl.java`](Lapka/app/src/main/java/ru/mirea/ivanovrr/lapka/data/repository/ShelterRepositoryImpl.java) и [`PetRepositoryImpl.java`](Lapka/app/src/main/java/ru/mirea/ivanovrr/lapka/data/repository/PetRepositoryImpl.java).
+Три организации и пять животных целиком — в [`ShelterRepositoryImpl.java`](../Lapka/app/src/main/java/ru/mirea/ivanovrr/lapka/data/repository/ShelterRepositoryImpl.java) и [`PetRepositoryImpl.java`](../Lapka/app/src/main/java/ru/mirea/ivanovrr/lapka/data/repository/PetRepositoryImpl.java).
 
 ### MainActivity
 

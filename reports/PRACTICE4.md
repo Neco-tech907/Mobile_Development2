@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Студент | Иванов Раул Рашадович БСБО-09-23 |
-| Учебные модули | [`MovieProject/`](MovieProject/) |
+| Учебные модули | [`Practice4/`](../Practice4/) |
 | Пакет своего приложения | `ru.mirea.ivanovrr.lapka` |
 
 ---
@@ -26,29 +26,25 @@
 
 | § | Задание | Где |
 |---|---------|-----|
-| 1.1 | Модуль `ScrollViewApp`: геометрическая прогрессия со знаменателем 2, 100 элементов, скрин | [`MovieProject/scrollviewapp`](MovieProject/scrollviewapp) |
-| 1.2 | Модуль `ListViewApp`: авторы и книги на 30 лет, больше 30 пунктов, скрин | [`MovieProject/listviewapp`](MovieProject/listviewapp) |
-| 1.3 | Список исторических событий с описанием и картинкой, скрин | [`MovieProject/recyclerviewapp`](MovieProject/recyclerviewapp) |
-| Контрольное | Своё приложение: заглушка в репозитории → LiveData → RecyclerView | [`Lapka/`](Lapka/) |
+| 1.1 | Модуль `ScrollViewApp`: геометрическая прогрессия со знаменателем 2, 100 элементов, скрин | [`Practice4/ScrollViewApp`](../Practice4/ScrollViewApp) |
+| 1.2 | Модуль `ListViewApp`: авторы и книги на 30 лет, больше 30 пунктов, скрин | [`Practice4/ListViewApp`](../Practice4/ListViewApp) |
+| 1.3 | Список исторических событий с описанием и картинкой, скрин | [`Practice4/RecyclerViewApp`](../Practice4/RecyclerViewApp) |
+| Контрольное | Своё приложение: заглушка в репозитории → LiveData → RecyclerView | [`Lapka/`](../Lapka/) |
 
-Три учебных приложения добавлены модулями в проект `MovieProject` через **File → New → New Module → Phone & Tablet → Empty Views Activity**:
+Три учебных приложения вынесены в отдельный проект `Practice4`:
 
 ```
-MovieProject/
-├── app/ data/ domain/    — MovieProject с практик 1–3
-├── scrollviewapp/        application
-├── listviewapp/          application
-└── recyclerviewapp/      application
+Practice4/
+├── ScrollViewApp/
+├── ListViewApp/
+└── RecyclerViewApp/
 ```
 
 ```kotlin
-rootProject.name = "MovieProject"
-include(":app")
-include(":data")
-include(":domain")
-include(":scrollviewapp")
-include(":listviewapp")
-include(":recyclerviewapp")
+rootProject.name = "Practice4"
+include(":ScrollViewApp")
+include(":ListViewApp")
+include(":RecyclerViewApp")
 ```
 
 ---
@@ -254,7 +250,7 @@ vm.getShelters().observe(this, shelterAdapter::setItems);
 findViewById(R.id.buttonShelters).setOnClickListener(v -> vm.loadShelters());
 ```
 
-Карточка `item_shelter.xml` сделана по экрану 08 «Приюты и магазины» из [макета](LapkaDesign/lapka-ui-kit.html): заглушка фото на пшеничной подложке, название, чип «Приют» / «Магазин», адрес, часы и породы. Список лежит внутри `ScrollView` главного экрана, поэтому у `RecyclerView` выключен `nestedScrollingEnabled`.
+Карточка `item_shelter.xml` сделана по экрану 08 «Приюты и магазины» из [макета](../LapkaDesign/lapka-ui-kit.html): заглушка фото на пшеничной подложке, название, чип «Приют» / «Магазин», адрес, часы и породы. Список лежит внутри `ScrollView` главного экрана, поэтому у `RecyclerView` выключен `nestedScrollingEnabled`.
 
 Авторизация и остальные кнопки с практики 3 не менялись. Полноценные экраны по макету (карточка породы, страница приюта, альбом, профиль) будут собраны на фрагментах в практиках 6–7.
 
@@ -272,9 +268,9 @@ findViewById(R.id.buttonShelters).setOnClickListener(v -> vm.loadShelters());
 
 | Требование | Как сделано |
 |------------|-------------|
-| Модуль `ScrollViewApp`, прогрессия со знаменателем 2 до 100 элементов | `scrollviewapp`: `LayoutInflater` + `LinearLayout` внутри `ScrollView`, `BigInteger` |
-| Модуль `ListViewApp`, авторы и книги, больше 30 | `listviewapp`: 35 книг, `ArrayAdapter` с `getView`, `simple_list_item_2` |
-| Модуль с `RecyclerView`: исторические события с описанием и картинкой | `recyclerviewapp`: `CardView`, `ViewHolder`, `Adapter` с тремя обязательными методами, `LinearLayoutManager` |
+| Модуль `ScrollViewApp`, прогрессия со знаменателем 2 до 100 элементов | `Practice4/ScrollViewApp`: `LayoutInflater` + `LinearLayout` внутри `ScrollView`, `BigInteger` |
+| Модуль `ListViewApp`, авторы и книги, больше 30 | `Practice4/ListViewApp`: 35 книг, `ArrayAdapter` с `getView`, `simple_list_item_2` |
+| Модуль с `RecyclerView`: исторические события с описанием и картинкой | `Practice4/RecyclerViewApp`: `CardView`, `ViewHolder`, `Adapter` с тремя обязательными методами, `LinearLayoutManager` |
 | Скрины трёх модулей приложены | `docs/practice4/*.png` |
 | Контрольное: заглушка данных в репозитории | `NetworkApi` → `ShelterRepositoryImpl` |
 | Контрольное: данные в представление через LiveData | `MainViewModel.getShelters()` |

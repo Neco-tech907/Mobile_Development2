@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResultApiFragmentApp</string>
+    <string name="result_title">Передача результата</string>
+    <string name="result_hint">Текст для другого фрагмента</string>
+    <string name="result_send">Передать</string>
+    <string name="result_open">Открыть нижнюю панель</string>
+    <string name="result_sent">Отправлено: %1$s</string>
+    <string name="result_empty">Сначала введите текст</string>
+    <string name="sheet_waiting">Результат появится здесь</string>
+</resources>

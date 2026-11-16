@@ -4,28 +4,22 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
-import android.widget.Button;
-import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import ru.mirea.ivanovrr.lapka.R;
 
 /**
- * Временный экран-проверка слоёв. Каждая кнопка вызывает метод MainViewModel,
- * а результат приходит обратно через LiveData. Activity не знает ни про use case'ы, ни про потоки.
- * После поворота экрана текст результата, пользователь и карточка приюта остаются на месте.
+ * Хост фрагментов. Стартовый экран — список приютов.
+ * Профиль, питомцы, карточка и проверка слоёв кладутся в бэк-стек.
  */
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = MainActivity.class.getSimpleName();
-
-    private MainViewModel vm;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,42 +30,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         InkHeader.applyInsets(findViewById(R.id.main), findViewById(R.id.header));
 
-        vm = new ViewModelProvider(this, new ViewModelFactory(this)).get(MainViewModel.class);
-
-        TextView log = findViewById(R.id.textViewLog);
-        TextView textViewUser = findViewById(R.id.textViewUser);
-        TextView textViewShelter = findViewById(R.id.textViewShelter);
-        Button buttonAccount = findViewById(R.id.buttonAccount);
-
-        // RecyclerView приютов: адаптер получает данные из LiveData
-        ShelterAdapter shelterAdapter = new ShelterAdapter();
-        RecyclerView recyclerShelters = findViewById(R.id.recyclerShelters);
-        recyclerShelters.setLayoutManager(new LinearLayoutManager(this));
-        recyclerShelters.setAdapter(shelterAdapter);
-
-        PetAdapter petAdapter = new PetAdapter();
-        RecyclerView recyclerPets = findViewById(R.id.recyclerPets);
-        recyclerPets.setLayoutManager(new LinearLayoutManager(this));
-        recyclerPets.setAdapter(petAdapter);
-
-        // --- подписки на LiveData ---
-        vm.getLog().observe(this, text -> {
-            if (text != null) {
-                log.setText(text);
-            }
-        });
-        vm.getShelterDetails().observe(this, textViewShelter::setText);
-        vm.getShelters().observe(this, shelterAdapter::setItems);
-        vm.getPets().observe(this, petAdapter::setItems);
-        vm.getCurrentUser().observe(this, user -> {
-            if (user == null) {
-                textViewUser.setText(R.string.main_guest);
-                buttonAccount.setText(R.string.main_login);
-            } else {
-                textViewUser.setText(getString(R.string.main_user, user.getName(), user.getEmail()));
-                buttonAccount.setText(R.string.main_logout);
-            }
-        });
+        MainViewModel vm = new ViewModelProvider(this, new ViewModelFactory(this)).get(MainViewModel.class);
         vm.getLoggedOut().observe(this, loggedOut -> {
             if (Boolean.TRUE.equals(loggedOut)) {
                 startActivity(new Intent(this, AuthActivity.class));
@@ -79,16 +38,19 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // --- нажатия уходят во ViewModel ---
-        findViewById(R.id.buttonRecognize).setOnClickListener(v -> vm.recognize());
-        findViewById(R.id.buttonShelters).setOnClickListener(v -> vm.loadShelters());
-        findViewById(R.id.buttonPets).setOnClickListener(v -> vm.loadPets());
-        findViewById(R.id.buttonShelterDetails).setOnClickListener(v -> vm.loadShelterDetails());
-        findViewById(R.id.buttonSaveEncounter).setOnClickListener(v -> vm.saveEncounter());
-        findViewById(R.id.buttonAlbum).setOnClickListener(v -> vm.loadAlbum());
-        findViewById(R.id.buttonAddReview).setOnClickListener(v -> vm.addReview());
-        findViewById(R.id.buttonReviews).setOnClickListener(v -> vm.loadReviews());
-        findViewById(R.id.buttonProfile).setOnClickListener(v -> vm.loadProfile());
-        buttonAccount.setOnClickListener(v -> vm.logout());
+        if (savedInstanceState == null) {
+            getSupportFragmentManager().beginTransaction()
+                    .setReorderingAllowed(true)
+                    .add(R.id.fragmentContainer, new SheltersFragment())
+                    .commit();
+        }
+    }
+
+    void openFragment(Fragment fragment) {
+        getSupportFragmentManager().beginTransaction()
+                .setReorderingAllowed(true)
+                .replace(R.id.fragmentContainer, fragment)
+                .addToBackStack(null)
+                .commit();
     }
 }

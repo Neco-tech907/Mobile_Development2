@@ -27,11 +27,11 @@
 
 | § | Задание | Где |
 |---|---------|-----|
-| Разбор | Убрать SharedPreferences из репозитория MovieProject в `MovieStorage` | [`MovieProject/data`](MovieProject/data) |
+| Разбор | Убрать SharedPreferences из репозитория MovieProject в `MovieStorage` | [`MovieProject/data`](../MovieProject/data) |
 | Разбор | Своя модель в data и мапперы | `data/storage/models/Movie` |
-| Разбор | Модули `app`, `data`, `domain` | [`MovieProject/settings.gradle.kts`](MovieProject/settings.gradle.kts) |
-| Контрольное 1 | Прототип экранов | [Lapka — макеты (HTML)](LapkaDesign/lapka-ui-kit.html) |
-| Контрольное 2 | Модули `data` и `domain` у своего приложения | [`Lapka/`](Lapka/) |
+| Разбор | Модули `app`, `data`, `domain` | [`MovieProject/settings.gradle.kts`](../MovieProject/settings.gradle.kts) |
+| Контрольное 1 | Прототип экранов | [Lapka — макеты (HTML)](../LapkaDesign/lapka-ui-kit.html) |
+| Контрольное 2 | Модули `data` и `domain` у своего приложения | [`Lapka/`](../Lapka/) |
 | Контрольное 3 | Activity авторизации, логика Firebase в трёх модулях | `AuthActivity` + `AuthRepositoryImpl` + `FirebaseAuthSource` |
 | Контрольное 4 | SharedPreferences, Room, NetworkApi с моком | storage / room / network |
 
@@ -200,9 +200,9 @@ MovieRepository movieRepository = new MovieRepositoryImpl(sharedPrefMovieStorage
 ## 2. Прототип Lapka
 
 HTML-макет (открывается в браузере):  
-**[Lapka — макеты экранов Android](LapkaDesign/lapka-ui-kit.html)**
+**[Lapka — макеты экранов Android](../LapkaDesign/lapka-ui-kit.html)**
 
-Файл: [`LapkaDesign/lapka-ui-kit.html`](LapkaDesign/lapka-ui-kit.html)
+Файл: [`LapkaDesign/lapka-ui-kit.html`](../LapkaDesign/lapka-ui-kit.html)
 
 <p align="center">
   <a href="LapkaDesign/lapka-ui-kit.html">

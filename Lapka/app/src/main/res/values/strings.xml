@@ -37,4 +37,13 @@
     <string name="main_logout">Выйти из аккаунта</string>
     <string name="main_login">Войти или зарегистрироваться</string>
     <string name="main_log_hint">Нажми кнопку — результат появится здесь</string>
+
+    <string name="nav_shelters">Приюты</string>
+    <string name="nav_shelters_hint">Список из прошлого занятия. Нажатие открывает карточку, «Назад» возвращает к списку.</string>
+    <string name="nav_pets">Питомцы</string>
+    <string name="nav_profile">Профиль</string>
+    <string name="nav_lab">Проверка слоёв</string>
+    <string name="nav_guest_name">Гость</string>
+    <string name="nav_guest_hint">Войдите, чтобы открыть профиль с именем и почтой</string>
+    <string name="nav_shelter_photo">Фото приюта</string>
 </resources>

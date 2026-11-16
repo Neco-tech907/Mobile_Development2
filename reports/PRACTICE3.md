@@ -26,7 +26,7 @@
 
 | § | Задание | Где |
 |---|---------|-----|
-| Разбор | Открыть приложение из практики 1, вынести логику из Activity в ViewModel | [`MovieProject/app/.../presentation`](MovieProject/app/src/main/java/ru/mirea/ivanovrr/lesson9/presentation) |
+| Разбор | Открыть приложение из практики 1, вынести логику из Activity в ViewModel | [`MovieProject/app/.../presentation`](../MovieProject/app/src/main/java/ru/mirea/ivanovrr/lesson9/presentation) |
 | Разбор | `ViewModelProvider` + `ViewModelFactory`, без `View`/`Context` во ViewModel | `MainViewModel`, `ViewModelFactory` |
 | Разбор | Обновление UI через LiveData | `MutableLiveData<String> favoriteMovie` |
 | Разбор | Что в logcat при повороте экрана | [раздел «Поворот экрана»](#поворот-экрана-и-logcat) |
