@@ -24,11 +24,23 @@ public class ReviewRepositoryImpl implements ReviewRepository {
 
     @Override
     public List<Review> getReviewsByShelter(String shelterId) {
+        seedShelterSamples(shelterId);
         List<Review> result = new ArrayList<>();
         for (ReviewEntity entity : reviewStorage.getByShelter(shelterId)) {
             result.add(mapToDomain(entity));
         }
         return result;
+    }
+
+    /** Два отзыва со страницы приюта в макете, если база ещё пустая. */
+    private void seedShelterSamples(String shelterId) {
+        if (!"s1".equals(shelterId) || !reviewStorage.getByShelter(shelterId).isEmpty()) {
+            return;
+        }
+        addReview(new Review("seed-anna", "s1", "Анна", 5,
+                "Чистые вольеры, отзывчивые волонтёры. Оформили за час.", 2_000L));
+        addReview(new Review("seed-mikhail", "s1", "Михаил", 5,
+                "Смотрели шпица, подробно рассказали про уход и прививки.", 1_000L));
     }
 
     private ReviewEntity mapToStorage(Review review) {

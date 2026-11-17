@@ -30,6 +30,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    androidResources {
+        noCompress += "tflite"
+    }
 }
 
 dependencies {
@@ -48,6 +51,9 @@ dependencies {
     // Room — локальная БД для альбома встреч и отзывов
     implementation(libs.room.runtime)
     annotationProcessor(libs.room.compiler)
+
+    // TensorFlow Lite — распознавание породы по фото
+    implementation(libs.tensorflow.lite)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)

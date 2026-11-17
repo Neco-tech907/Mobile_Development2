@@ -28,6 +28,7 @@ import ru.mirea.ivanovrr.lapka.R;
 public class AuthActivity extends AppCompatActivity {
 
     private static final String TAG = AuthActivity.class.getSimpleName();
+    public static final String EXTRA_REGISTER = "register";
 
     private AuthViewModel vm;
 
@@ -46,6 +47,7 @@ public class AuthActivity extends AppCompatActivity {
     private View buttonBack;
     private View imageLogo;
     private TextView textToLogin;
+    private TextView textForgot;
     private ProgressBar progressBar;
     private TextView textViewStatus;
 
@@ -76,6 +78,7 @@ public class AuthActivity extends AppCompatActivity {
         buttonBack = findViewById(R.id.buttonBack);
         imageLogo = findViewById(R.id.imageLogo);
         textToLogin = findViewById(R.id.textToLogin);
+        textForgot = findViewById(R.id.textForgot);
         progressBar = findViewById(R.id.progressBar);
         textViewStatus = findViewById(R.id.textViewStatus);
 
@@ -127,6 +130,9 @@ public class AuthActivity extends AppCompatActivity {
         // если Firebase помнит сессию, сработает наблюдатель signedInUser
         if (savedInstanceState == null) {
             vm.checkSession();
+            if (getIntent().getBooleanExtra(EXTRA_REGISTER, false)) {
+                vm.setRegisterMode(true);
+            }
         }
     }
 
@@ -150,6 +156,7 @@ public class AuthActivity extends AppCompatActivity {
         buttonCreateAccount.setVisibility(loginOnly);
         buttonGuest.setVisibility(loginOnly);
         imageLogo.setVisibility(loginOnly);
+        textForgot.setVisibility(loginOnly);
     }
 
     private void showLoading(Boolean isLoading) {

@@ -37,6 +37,7 @@ public class ViewModelFactory implements ViewModelProvider.Factory {
                     sl.provideLogoutUseCase(),
                     sl.provideRecognizeBreedUseCase(),
                     sl.provideGetBreedInfoUseCase(),
+                    sl.provideGetBreedArticleUseCase(),
                     sl.provideGetSheltersByBreedUseCase(),
                     sl.provideGetShelterDetailsUseCase(),
                     sl.provideGetPetsByShelterUseCase(),

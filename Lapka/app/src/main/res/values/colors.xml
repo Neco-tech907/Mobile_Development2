@@ -1,28 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Палитра «Лесная мята» из макета Claude Design (Lapka.html, раздел «Роли цвета») -->
+<!-- Палитра «Тёплая лапка» из lapka-ui-kit.html -->
 <resources>
-    <!-- главные кнопки: «Войти», «Где взять такую», «Связаться с приютом» -->
-    <color name="colorPrimary">#2F5D50</color>
-    <!-- чернильные подтёки, шапки, иконки -->
-    <color name="colorPrimaryDark">#1E3F36</color>
-    <!-- логотип, кнопка «Создать аккаунт», активная вкладка, звёзды -->
-    <color name="colorAccent">#F3C77B</color>
-    <!-- светлые заглушки фото и подложки иконок (акцент 40 % на белом) -->
-    <color name="colorAccentLight">#FAE9CA</color>
+    <!-- основные кнопки, волны-подтёки -->
+    <color name="colorPrimary">#E07A5F</color>
+    <!-- hover, тёмные заглушки фото, плашка «87%» -->
+    <color name="colorPrimaryDark">#C65D3B</color>
+    <!-- логотип, «Создать аккаунт», активная вкладка, чип «Приют» -->
+    <color name="colorAccent">#F4D35E</color>
+    <!-- светлые заглушки фото и подложки иконок -->
+    <color name="colorAccentLight">#FBEDBF</color>
     <!-- фон всех экранов -->
-    <color name="colorBackground">#F1F7F3</color>
-    <!-- карточки, поля ввода, второстепенные кнопки -->
+    <color name="colorBackground">#FFF8F0</color>
+    <!-- карточки, поля, второстепенные кнопки, нижнее меню -->
     <color name="colorSurface">#FFFFFF</color>
-    <!-- обводки 1,5 px карточек, полей и кнопок -->
-    <color name="colorOutline">#1E3F36</color>
-    <!-- заголовки и основной текст -->
-    <color name="colorTextPrimary">#1B2A25</color>
-    <!-- подписи, адреса, даты -->
-    <color name="colorTextSecondary">#5F7369</color>
-    <!-- статусы «привит», подтверждения -->
+    <!-- обводка 1,5 px -->
+    <color name="colorOutline">#E0D5C8</color>
+    <color name="colorTextPrimary">#2D3436</color>
+    <color name="colorTextSecondary">#7F8C8D</color>
     <color name="colorSuccess">#4E9A6B</color>
-    <!-- ошибки валидации и входа -->
-    <color name="colorError">#D0705B</color>
+    <color name="colorError">#D64545</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>

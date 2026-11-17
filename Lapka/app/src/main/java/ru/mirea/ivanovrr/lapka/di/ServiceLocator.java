@@ -11,10 +11,12 @@ import ru.mirea.ivanovrr.lapka.data.repository.EncounterRepositoryImpl;
 import ru.mirea.ivanovrr.lapka.data.repository.PetRepositoryImpl;
 import ru.mirea.ivanovrr.lapka.data.repository.ReviewRepositoryImpl;
 import ru.mirea.ivanovrr.lapka.data.repository.ShelterRepositoryImpl;
+import ru.mirea.ivanovrr.lapka.data.repository.WikipediaBreedRepository;
 import ru.mirea.ivanovrr.lapka.data.storage.room.RoomEncounterStorage;
 import ru.mirea.ivanovrr.lapka.data.storage.room.RoomReviewStorage;
 import ru.mirea.ivanovrr.lapka.data.storage.sharedprefs.SharedPrefUserStorage;
 import ru.mirea.ivanovrr.lapka.domain.repository.AuthRepository;
+import ru.mirea.ivanovrr.lapka.domain.repository.BreedArticleRepository;
 import ru.mirea.ivanovrr.lapka.domain.repository.BreedRecognitionRepository;
 import ru.mirea.ivanovrr.lapka.domain.repository.BreedRepository;
 import ru.mirea.ivanovrr.lapka.domain.repository.EncounterRepository;
@@ -22,6 +24,7 @@ import ru.mirea.ivanovrr.lapka.domain.repository.PetRepository;
 import ru.mirea.ivanovrr.lapka.domain.repository.ReviewRepository;
 import ru.mirea.ivanovrr.lapka.domain.repository.ShelterRepository;
 import ru.mirea.ivanovrr.lapka.domain.usecases.AddReviewUseCase;
+import ru.mirea.ivanovrr.lapka.domain.usecases.GetBreedArticleUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.GetBreedInfoUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.GetEncountersUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.GetPetsByShelterUseCase;
@@ -47,6 +50,7 @@ public final class ServiceLocator {
     private final AuthRepository authRepository;
     private final BreedRecognitionRepository recognitionRepository;
     private final BreedRepository breedRepository;
+    private final BreedArticleRepository breedArticleRepository;
     private final ShelterRepository shelterRepository;
     private final PetRepository petRepository;
     private final EncounterRepository encounterRepository;
@@ -58,13 +62,14 @@ public final class ServiceLocator {
         // Firebase + SharedPreferences
         authRepository = new AuthRepositoryImpl(new FirebaseAuthSource(),
                 new SharedPrefUserStorage(appContext));
-        recognitionRepository = new BreedRecognitionRepositoryImpl();
+        recognitionRepository = new BreedRecognitionRepositoryImpl(appContext);
         // NetworkApi с замоканными ответами
         breedRepository = new BreedRepositoryImpl(networkApi);
+        breedArticleRepository = new WikipediaBreedRepository();
         shelterRepository = new ShelterRepositoryImpl(networkApi);
         petRepository = new PetRepositoryImpl(networkApi);
         // Room
-        encounterRepository = new EncounterRepositoryImpl(new RoomEncounterStorage(appContext));
+        encounterRepository = new EncounterRepositoryImpl(new RoomEncounterStorage(appContext), appContext);
         reviewRepository = new ReviewRepositoryImpl(new RoomReviewStorage(appContext));
     }
 
@@ -103,6 +108,10 @@ public final class ServiceLocator {
 
     public GetBreedInfoUseCase provideGetBreedInfoUseCase() {
         return new GetBreedInfoUseCase(breedRepository);
+    }
+
+    public GetBreedArticleUseCase provideGetBreedArticleUseCase() {
+        return new GetBreedArticleUseCase(breedArticleRepository);
     }
 
     public GetSheltersByBreedUseCase provideGetSheltersByBreedUseCase() {

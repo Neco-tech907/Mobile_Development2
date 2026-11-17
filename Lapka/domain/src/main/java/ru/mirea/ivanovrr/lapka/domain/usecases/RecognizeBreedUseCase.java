@@ -5,7 +5,7 @@ import ru.mirea.ivanovrr.lapka.domain.repository.BreedRecognitionRepository;
 
 /** Распознавание породы по фото. Порог уверенности — бизнес-правило слоя domain. */
 public class RecognizeBreedUseCase {
-    private static final float MIN_CONFIDENCE = 0.5f;
+    private static final float MIN_CONFIDENCE = 0.15f;
 
     private final BreedRecognitionRepository recognitionRepository;
 

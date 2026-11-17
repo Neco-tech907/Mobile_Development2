@@ -30,6 +30,16 @@
     "description": "Любит длинные прогулки, знает базовые команды."
   },
   {
+    "id": "p7",
+    "shelter_id": "s1",
+    "name": "Марта",
+    "breed": "Шпиц",
+    "age_months": 11,
+    "gender": "Девочка",
+    "image_url": "https://images.dog.ceo/breeds/pomeranian/n02112018_1090.jpg",
+    "description": "Ласковая, спокойно сидит на руках."
+  },
+  {
     "id": "p4",
     "shelter_id": "s2",
     "name": "Соня",

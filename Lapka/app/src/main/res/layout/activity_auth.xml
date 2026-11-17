@@ -113,6 +113,17 @@
                     android:paddingEnd="24dp" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <TextView
+                android:id="@+id/textForgot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:paddingBottom="8dp"
+                android:text="@string/auth_forgot"
+                android:textColor="@color/colorTextPrimary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
             <!-- Ошибка входа или регистрации -->
             <TextView
                 android:id="@+id/textViewStatus"

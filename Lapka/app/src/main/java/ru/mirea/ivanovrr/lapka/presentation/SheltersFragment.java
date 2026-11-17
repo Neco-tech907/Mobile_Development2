@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -16,7 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import ru.mirea.ivanovrr.lapka.R;
 import ru.mirea.ivanovrr.lapka.domain.models.Shelter;
 
-/** Список приютов. Пункт открывает карточку через граф навигации. */
+/** Экран 08. Список приютов и магазинов с чипом породы. */
 public class SheltersFragment extends Fragment {
 
     @Nullable
@@ -28,35 +29,26 @@ public class SheltersFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        InkHeader.padTop(view.findViewById(R.id.sheltersRoot));
         MainViewModel vm = new ViewModelProvider(requireActivity(), new ViewModelFactory(requireActivity()))
                 .get(MainViewModel.class);
 
+        TextView chip = view.findViewById(R.id.textBreedChip);
+        TextView places = view.findViewById(R.id.textPlaces);
+        chip.setText(vm.getLastBreed());
+
         ShelterAdapter adapter = new ShelterAdapter();
-        adapter.setOnShelterClickListener(shelter ->
-                Navigation.findNavController(view).navigate(R.id.shelterDetailsFragment, detailsArgs(shelter)));
+        adapter.setOnShelterClickListener(shelter -> {
+        });
         RecyclerView recycler = view.findViewById(R.id.recyclerShelters);
         recycler.setLayoutManager(new LinearLayoutManager(requireContext()));
         recycler.setAdapter(adapter);
 
-        vm.getShelters().observe(getViewLifecycleOwner(), adapter::setItems);
-        vm.loadShelters();
-
-        view.findViewById(R.id.buttonOpenLab).setOnClickListener(v ->
-                Navigation.findNavController(view).navigate(R.id.labFragment));
-    }
-
-    private static Bundle detailsArgs(Shelter shelter) {
-        Bundle args = new Bundle();
-        put(args, "name", shelter.getName());
-        put(args, "type", shelter.getType());
-        put(args, "address", shelter.getAddress());
-        put(args, "phone", shelter.getPhone());
-        put(args, "hours", shelter.getWorkingHours());
-        put(args, "image", shelter.getImageUrl());
-        return args;
-    }
-
-    private static void put(Bundle args, String key, String value) {
-        args.putString(key, value == null ? "" : value);
+        vm.getShelters().observe(getViewLifecycleOwner(), shelters -> {
+            adapter.setItems(shelters);
+            int count = shelters == null ? 0 : shelters.size();
+            places.setText(getResources().getQuantityString(R.plurals.places_nearby, count, count));
+        });
+        vm.loadCatalog();
     }
 }

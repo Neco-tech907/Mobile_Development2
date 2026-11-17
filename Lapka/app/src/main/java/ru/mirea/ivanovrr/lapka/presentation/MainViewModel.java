@@ -8,7 +8,9 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -17,6 +19,7 @@ import java.util.concurrent.Executors;
 import java.util.function.Supplier;
 
 import ru.mirea.ivanovrr.lapka.domain.models.Breed;
+import ru.mirea.ivanovrr.lapka.domain.models.BreedArticle;
 import ru.mirea.ivanovrr.lapka.domain.models.DataException;
 import ru.mirea.ivanovrr.lapka.domain.models.Encounter;
 import ru.mirea.ivanovrr.lapka.domain.models.Pet;
@@ -25,6 +28,7 @@ import ru.mirea.ivanovrr.lapka.domain.models.Review;
 import ru.mirea.ivanovrr.lapka.domain.models.Shelter;
 import ru.mirea.ivanovrr.lapka.domain.models.User;
 import ru.mirea.ivanovrr.lapka.domain.usecases.AddReviewUseCase;
+import ru.mirea.ivanovrr.lapka.domain.usecases.GetBreedArticleUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.GetBreedInfoUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.GetEncountersUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.GetPetsByShelterUseCase;
@@ -52,6 +56,7 @@ public class MainViewModel extends ViewModel {
     private final LogoutUseCase logoutUseCase;
     private final RecognizeBreedUseCase recognizeBreedUseCase;
     private final GetBreedInfoUseCase getBreedInfoUseCase;
+    private final GetBreedArticleUseCase getBreedArticleUseCase;
     private final GetSheltersByBreedUseCase getSheltersByBreedUseCase;
     private final GetShelterDetailsUseCase getShelterDetailsUseCase;
     private final GetPetsByShelterUseCase getPetsByShelterUseCase;
@@ -78,11 +83,22 @@ public class MainViewModel extends ViewModel {
     private final MediatorLiveData<String> shelterDetails = new MediatorLiveData<>();
 
     private volatile String lastBreed = "Шпиц";
+    private volatile String photoPath = "";
+    private volatile boolean encounterSaved;
+    private final MutableLiveData<RecognitionResult> recognition = new MutableLiveData<>();
+    private final MutableLiveData<Breed> breedInfo = new MutableLiveData<>();
+    private final MutableLiveData<BreedArticle> breedArticle = new MutableLiveData<>();
+    private final MutableLiveData<String> breedArticleStatus = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> recognitionFailed = new MutableLiveData<>(false);
+    private final MutableLiveData<List<Encounter>> encounters = new MutableLiveData<>();
+    private final MutableLiveData<Integer> myReviewCount = new MutableLiveData<>(0);
+    private final MutableLiveData<String> screenMessage = new MutableLiveData<>();
 
     public MainViewModel(GetProfileUseCase getProfileUseCase,
                          LogoutUseCase logoutUseCase,
                          RecognizeBreedUseCase recognizeBreedUseCase,
                          GetBreedInfoUseCase getBreedInfoUseCase,
+                         GetBreedArticleUseCase getBreedArticleUseCase,
                          GetSheltersByBreedUseCase getSheltersByBreedUseCase,
                          GetShelterDetailsUseCase getShelterDetailsUseCase,
                          GetPetsByShelterUseCase getPetsByShelterUseCase,
@@ -95,6 +111,7 @@ public class MainViewModel extends ViewModel {
         this.logoutUseCase = logoutUseCase;
         this.recognizeBreedUseCase = recognizeBreedUseCase;
         this.getBreedInfoUseCase = getBreedInfoUseCase;
+        this.getBreedArticleUseCase = getBreedArticleUseCase;
         this.getSheltersByBreedUseCase = getSheltersByBreedUseCase;
         this.getShelterDetailsUseCase = getShelterDetailsUseCase;
         this.getPetsByShelterUseCase = getPetsByShelterUseCase;
@@ -116,12 +133,28 @@ public class MainViewModel extends ViewModel {
     public LiveData<String> getShelterDetails() { return shelterDetails; }
     public LiveData<List<Shelter>> getShelters() { return shelters; }
     public LiveData<List<Pet>> getPets() { return pets; }
+    public LiveData<RecognitionResult> getRecognition() { return recognition; }
+    public LiveData<Breed> getBreedInfo() { return breedInfo; }
+    public LiveData<BreedArticle> getBreedArticle() { return breedArticle; }
+    public LiveData<String> getBreedArticleStatus() { return breedArticleStatus; }
+    public LiveData<Boolean> getRecognitionFailed() { return recognitionFailed; }
+    public LiveData<List<Encounter>> getEncounters() { return encounters; }
+    public LiveData<List<Review>> getReviews() { return reviewsFromDb; }
+    public LiveData<Shelter> getSelectedShelter() { return shelterFromNetwork; }
+    public LiveData<Integer> getMyReviewCount() { return myReviewCount; }
+    public LiveData<String> getScreenMessage() { return screenMessage; }
+    public String getLastBreed() { return lastBreed; }
+
+    /** Абсолютный путь к снимку, который только что сохранил экран камеры. */
+    public void setPhotoPath(String path) {
+        photoPath = path == null ? "" : path;
+    }
 
     // ---------- каталог: NetworkApi ----------
 
     public void recognize() {
         runInBackground(() -> {
-            RecognitionResult result = recognizeBreedUseCase.execute("file://photo.jpg");
+            RecognitionResult result = recognizeBreedUseCase.execute(photoPath);
             if (result == null) {
                 return "Не удалось распознать породу";
             }
@@ -160,7 +193,7 @@ public class MainViewModel extends ViewModel {
         runInBackground(() -> {
             long now = System.currentTimeMillis();
             Encounter encounter = new Encounter(UUID.randomUUID().toString(), lastBreed,
-                    "file://photo.jpg", now, "встретил во дворе");
+                    photoPath, now, "встретил во дворе");
             if (!saveEncounterUseCase.execute(encounter)) {
                 return "Гость не может сохранять встречи — сначала войдите";
             }
@@ -302,6 +335,148 @@ public class MainViewModel extends ViewModel {
                 log.postValue("Ошибка: " + e.getMessage());
             }
         });
+    }
+
+    /** Каталог приютов: все места из сети, без дублей. Чип породы — lastBreed. */
+    public void loadCatalog() {
+        executor.execute(() -> {
+            LinkedHashMap<String, Shelter> map = new LinkedHashMap<>();
+            String[] breeds = new String[]{"Шпиц", "Лабрадор", "Мейн-кун", lastBreed};
+            try {
+                for (String breed : breeds) {
+                    if (breed == null || breed.isEmpty()) {
+                        continue;
+                    }
+                    for (Shelter shelter : getSheltersByBreedUseCase.execute(breed)) {
+                        map.put(shelter.getId(), shelter);
+                    }
+                }
+                shelters.postValue(new ArrayList<>(map.values()));
+            } catch (DataException e) {
+                screenMessage.postValue(e.getMessage());
+            }
+        });
+    }
+
+    /** Экран «Определяем породу…», затем карточка или экран ошибки. */
+    public void startRecognition() {
+        encounterSaved = false;
+        recognition.setValue(null);
+        recognitionFailed.setValue(false);
+        breedArticle.setValue(null);
+        breedArticleStatus.setValue("loading");
+        String path = photoPath;
+        executor.execute(() -> {
+            RecognitionResult result = recognizeBreedUseCase.execute(path);
+            if (result == null || result.getBreedName() == null || result.getBreedName().isEmpty()) {
+                recognitionFailed.postValue(true);
+                return;
+            }
+            lastBreed = result.getBreedName();
+            recognition.postValue(result);
+            try {
+                BreedArticle article = getBreedArticleUseCase.execute(lastBreed);
+                breedArticle.postValue(article);
+                breedArticleStatus.postValue(article == null ? "missing" : "ready");
+            } catch (DataException e) {
+                breedArticle.postValue(null);
+                breedArticleStatus.postValue("offline");
+            }
+            recognitionFailed.postValue(false);
+        });
+    }
+
+    public void openShelter(String shelterId) {
+        shelterFromNetwork.postValue(null);
+        reviewsFromDb.postValue(null);
+        pets.postValue(null);
+        executor.execute(() -> {
+            try {
+                shelterFromNetwork.postValue(getShelterDetailsUseCase.execute(shelterId));
+            } catch (DataException e) {
+                screenMessage.postValue(e.getMessage());
+            }
+        });
+        executor.execute(() -> {
+            reviewsFromDb.postValue(getReviewsByShelterUseCase.execute(shelterId));
+            pets.postValue(getPetsByShelterUseCase.execute(shelterId));
+        });
+    }
+
+    public void loadEncounters() {
+        executor.execute(() -> {
+            List<Encounter> list = new ArrayList<>(getEncountersUseCase.execute());
+            list.sort((a, b) -> Long.compare(b.getDateMillis(), a.getDateMillis()));
+            encounters.postValue(list);
+        });
+    }
+
+    public void saveCurrentEncounter() {
+        if (encounterSaved) {
+            screenMessage.postValue("saved:" + System.nanoTime());
+            return;
+        }
+        encounterSaved = true;
+        String path = photoPath;
+        executor.execute(() -> {
+            Encounter encounter = new Encounter(UUID.randomUUID().toString(), lastBreed,
+                    path == null ? "" : path, System.currentTimeMillis(), "");
+            if (!saveEncounterUseCase.execute(encounter)) {
+                encounterSaved = false;
+                screenMessage.postValue("guest-save:" + System.nanoTime());
+                return;
+            }
+            photoPath = "";
+            screenMessage.postValue("saved:" + System.nanoTime());
+            List<Encounter> list = new ArrayList<>(getEncountersUseCase.execute());
+            list.sort((a, b) -> Long.compare(b.getDateMillis(), a.getDateMillis()));
+            encounters.postValue(list);
+        });
+    }
+
+    public void submitReview(String shelterId, String text) {
+        executor.execute(() -> {
+            User user = getProfileUseCase.execute();
+            if (user == null) {
+                screenMessage.postValue("guest-review:" + System.nanoTime());
+                return;
+            }
+            Review review = new Review(UUID.randomUUID().toString(), shelterId, user.getName(), 5,
+                    text, System.currentTimeMillis());
+            if (!addReviewUseCase.execute(review)) {
+                screenMessage.postValue("guest-review:" + System.nanoTime());
+                return;
+            }
+            reviewsFromDb.postValue(getReviewsByShelterUseCase.execute(shelterId));
+            countMyReviews(user);
+        });
+    }
+
+    public void refreshProfile() {
+        executor.execute(() -> {
+            User user = getProfileUseCase.execute();
+            currentUser.postValue(user);
+            List<Encounter> list = new ArrayList<>(getEncountersUseCase.execute());
+            list.sort((a, b) -> Long.compare(b.getDateMillis(), a.getDateMillis()));
+            encounters.postValue(list);
+            countMyReviews(user);
+        });
+    }
+
+    private void countMyReviews(User user) {
+        if (user == null) {
+            myReviewCount.postValue(0);
+            return;
+        }
+        int count = 0;
+        for (String id : new String[]{"s1", "s2", "s3"}) {
+            for (Review review : getReviewsByShelterUseCase.execute(id)) {
+                if (user.getName() != null && user.getName().equals(review.getAuthor())) {
+                    count++;
+                }
+            }
+        }
+        myReviewCount.postValue(count);
     }
 
     @Override

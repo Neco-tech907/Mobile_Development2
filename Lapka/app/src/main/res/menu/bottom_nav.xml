@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/sheltersFragment"
-        android:icon="@drawable/ic_paw"
-        android:title="@string/nav_shelters" />
+        android:id="@+id/recognizeFragment"
+        android:icon="@drawable/ic_nav_camera"
+        android:title="@string/nav_recognize" />
     <item
-        android:id="@+id/petsFragment"
-        android:icon="@drawable/ic_nav_pet"
-        android:title="@string/nav_pets" />
+        android:id="@+id/albumFragment"
+        android:icon="@drawable/ic_nav_album"
+        android:title="@string/nav_album" />
     <item
         android:id="@+id/profileFragment"
-        android:icon="@drawable/ic_nav_profile"
+        android:icon="@drawable/ic_nav_person"
         android:title="@string/nav_profile" />
 </menu>

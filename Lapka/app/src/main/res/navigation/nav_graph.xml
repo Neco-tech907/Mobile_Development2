@@ -2,17 +2,17 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/sheltersFragment">
+    app:startDestination="@id/recognizeFragment">
 
     <fragment
-        android:id="@+id/sheltersFragment"
-        android:name="ru.mirea.ivanovrr.lapka.presentation.SheltersFragment"
-        android:label="@string/nav_shelters" />
+        android:id="@+id/recognizeFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.RecognizeFragment"
+        android:label="@string/nav_recognize" />
 
     <fragment
-        android:id="@+id/petsFragment"
-        android:name="ru.mirea.ivanovrr.lapka.presentation.PetsFragment"
-        android:label="@string/nav_pets" />
+        android:id="@+id/albumFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.AlbumFragment"
+        android:label="@string/nav_album" />
 
     <fragment
         android:id="@+id/profileFragment"
@@ -20,32 +20,18 @@
         android:label="@string/nav_profile" />
 
     <fragment
-        android:id="@+id/labFragment"
-        android:name="ru.mirea.ivanovrr.lapka.presentation.LabFragment"
-        android:label="@string/nav_lab" />
+        android:id="@+id/recognizingFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.RecognizingFragment"
+        android:label="@string/recognize_title" />
 
     <fragment
-        android:id="@+id/shelterDetailsFragment"
-        android:name="ru.mirea.ivanovrr.lapka.presentation.ShelterDetailsFragment"
-        android:label="@string/nav_shelters">
-        <argument
-            android:name="name"
-            app:argType="string" />
-        <argument
-            android:name="type"
-            app:argType="string" />
-        <argument
-            android:name="address"
-            app:argType="string" />
-        <argument
-            android:name="phone"
-            app:argType="string" />
-        <argument
-            android:name="hours"
-            app:argType="string" />
-        <argument
-            android:name="image"
-            app:argType="string" />
-    </fragment>
+        android:id="@+id/breedFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.BreedFragment"
+        android:label="@string/breed_about" />
+
+    <fragment
+        android:id="@+id/recognizeFailFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.RecognizeFailFragment"
+        android:label="@string/recognize_fail_title" />
 
 </navigation>

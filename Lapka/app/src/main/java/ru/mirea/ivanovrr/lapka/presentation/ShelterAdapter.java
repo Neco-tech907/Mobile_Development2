@@ -10,8 +10,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.squareup.picasso.Picasso;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -61,6 +59,7 @@ public class ShelterAdapter extends RecyclerView.Adapter<ShelterAdapter.ShelterV
     /** ViewHolder держит ссылки на view карточки, чтобы не искать их при каждой прокрутке. */
     static class ShelterViewHolder extends RecyclerView.ViewHolder {
 
+        private final View photoTile;
         private final ImageView photo;
         private final TextView name;
         private final TextView type;
@@ -69,6 +68,7 @@ public class ShelterAdapter extends RecyclerView.Adapter<ShelterAdapter.ShelterV
 
         ShelterViewHolder(@NonNull View itemView) {
             super(itemView);
+            photoTile = itemView.findViewById(R.id.photoTile);
             photo = itemView.findViewById(R.id.imageShelter);
             name = itemView.findViewById(R.id.textShelterName);
             type = itemView.findViewById(R.id.textShelterType);
@@ -77,20 +77,20 @@ public class ShelterAdapter extends RecyclerView.Adapter<ShelterAdapter.ShelterV
         }
 
         void bind(Shelter shelter, OnShelterClickListener listener) {
-            name.setText(shelter.getName());
+            name.setText(LapkaFormat.shortName(shelter.getName()));
             type.setText(shelter.getType());
             address.setText(shelter.getAddress());
-            hours.setText(shelter.getWorkingHours() + " · "
-                    + String.join(", ", shelter.getAvailableBreeds()));
-
-            // фото приюта по URL из ответа сервера; заглушка — лапка из макета
-            Picasso.get()
-                    .load(shelter.getImageUrl())
-                    .placeholder(R.drawable.ic_paw_dark)
-                    .error(R.drawable.ic_paw_dark)
-                    .fit()
-                    .centerCrop()
-                    .into(photo);
+            hours.setText(LapkaFormat.distance(shelter.getId()));
+            boolean shop = shelter.getType() != null && shelter.getType().contains("Магазин");
+            type.setBackgroundResource(shop ? R.drawable.bg_chip_outline : R.drawable.bg_chip_accent);
+            boolean dark = getBindingAdapterPosition() % 2 == 1;
+            photoTile.setBackgroundResource(dark ? R.drawable.bg_tile_dark : R.drawable.bg_tile_light);
+            photo.setImageResource(dark ? R.drawable.ic_paw_on_dark : R.drawable.ic_paw_dark);
+            if (!dark) {
+                photo.setColorFilter(itemView.getContext().getColor(R.color.colorTextPrimary));
+            } else {
+                photo.clearColorFilter();
+            }
             itemView.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onShelterClick(shelter);
