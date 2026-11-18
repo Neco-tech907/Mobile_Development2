@@ -25,4 +25,25 @@
 
         <include layout="@layout/view_bottom_nav" />
     </FrameLayout>
+
+    <TextView
+        android:id="@+id/toastBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="108dp"
+        android:background="@drawable/bg_toast_banner"
+        android:elevation="8dp"
+        android:gravity="center"
+        android:maxWidth="320dp"
+        android:paddingStart="20dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="12dp"
+        android:textColor="@color/white"
+        android:textFontWeight="700"
+        android:textSize="14sp"
+        android:visibility="gone" />
 </FrameLayout>

@@ -18,10 +18,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
 /**
- * Обёртка над Firebase Authentication (вход по почте и паролю).
+ * Обёртка над Firebase Authentication (вход, регистрация, сброс пароля и профиль).
  * Единственное место в проекте, где есть классы Firebase.
- * Асинхронные Task'и Firebase здесь превращаются в обычные блокирующие вызовы
- * через Tasks.await, поэтому методы signIn/signUp нельзя вызывать из главного потока.
+ * Асинхронные Task'и Firebase здесь превращаются в блокирующие вызовы через Tasks.await.
  */
 public class FirebaseAuthSource {
 
@@ -45,7 +44,22 @@ public class FirebaseAuthSource {
         if (user == null) {
             throw new AuthSourceException("Не удалось создать пользователя", null);
         }
-        // имя храним прямо в профиле Firebase, чтобы оно было доступно на любом устройстве
+        UserProfileChangeRequest profile = new UserProfileChangeRequest.Builder()
+                .setDisplayName(name)
+                .build();
+        await(user.updateProfile(profile));
+        return new AuthUserDto(user.getUid(), user.getEmail(), name);
+    }
+
+    public void sendPasswordReset(String email) throws AuthSourceException {
+        await(firebaseAuth.sendPasswordResetEmail(email));
+    }
+
+    public AuthUserDto updateDisplayName(String name) throws AuthSourceException {
+        FirebaseUser user = firebaseAuth.getCurrentUser();
+        if (user == null) {
+            throw new AuthSourceException("Пользователь не авторизован", null);
+        }
         UserProfileChangeRequest profile = new UserProfileChangeRequest.Builder()
                 .setDisplayName(name)
                 .build();
@@ -85,7 +99,6 @@ public class FirebaseAuthSource {
 
     /** Переводит исключения Firebase в понятные пользователю сообщения. */
     private String mapError(Throwable error) {
-        // WeakPassword наследуется от InvalidCredentials, поэтому проверяется раньше
         if (error instanceof FirebaseAuthWeakPasswordException) {
             return "Слишком простой пароль — нужно не меньше 6 символов";
         }

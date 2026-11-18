@@ -1,9 +1,5 @@
 package ru.mirea.ivanovrr.lapka.presentation;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Matrix;
-import android.media.ExifInterface;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,16 +9,22 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.squareup.picasso.Callback;
+import com.squareup.picasso.Picasso;
+
 import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 import ru.mirea.ivanovrr.lapka.R;
 import ru.mirea.ivanovrr.lapka.domain.models.Encounter;
 
-/** Сетка альбома: снимок встречи, порода и дата. */
+/** Сетка альбома: снимок встречи (асинхронно через Picasso), порода и дата. */
 public class EncounterAdapter extends RecyclerView.Adapter<EncounterAdapter.Holder> {
+
+    public interface OnEncounterClickListener {
+        void onEncounterClick(Encounter encounter);
+    }
 
     private static final int[] TILES = {
             R.drawable.bg_tile_light,
@@ -31,7 +33,12 @@ public class EncounterAdapter extends RecyclerView.Adapter<EncounterAdapter.Hold
             R.drawable.bg_tile_light
     };
 
+    private final OnEncounterClickListener listener;
     private List<Encounter> items = new ArrayList<>();
+
+    public EncounterAdapter(OnEncounterClickListener listener) {
+        this.listener = listener;
+    }
 
     public void setItems(List<Encounter> encounters) {
         this.items = encounters == null ? new ArrayList<>() : encounters;
@@ -47,7 +54,7 @@ public class EncounterAdapter extends RecyclerView.Adapter<EncounterAdapter.Hold
 
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
-        holder.bind(items.get(position), position);
+        holder.bind(items.get(position), position, listener);
     }
 
     @Override
@@ -72,18 +79,48 @@ public class EncounterAdapter extends RecyclerView.Adapter<EncounterAdapter.Hold
             tile.setClipToOutline(true);
         }
 
-        void bind(Encounter encounter, int position) {
+        void bind(Encounter encounter, int position, OnEncounterClickListener listener) {
             breed.setText(encounter.getBreedName());
-            date.setText(LapkaFormat.dayMonth(encounter.getDateMillis()));
+            String dateText = LapkaFormat.dayMonth(encounter.getDateMillis());
+            if (!encounter.getPetName().trim().isEmpty()) {
+                date.setText(encounter.getPetName().trim() + " · " + dateText);
+            } else if (!encounter.getLocation().trim().isEmpty()) {
+                date.setText(encounter.getLocation().trim() + " · " + dateText);
+            } else {
+                date.setText(dateText);
+            }
             int tileRes = TILES[position % TILES.length];
             tile.setBackgroundResource(tileRes);
-            Bitmap bitmap = decodeThumb(encounter.getPhotoUri());
-            if (bitmap != null) {
-                photo.setImageBitmap(bitmap);
+
+            String path = encounter.getPhotoUri();
+            File file = path == null || path.isEmpty() ? null : new File(path);
+            if (file != null && file.isFile()) {
                 photo.setVisibility(View.VISIBLE);
                 paw.setVisibility(View.GONE);
-                return;
+                Picasso.get()
+                        .load(file)
+                        .fit()
+                        .centerCrop()
+                        .into(photo, new Callback() {
+                            @Override
+                            public void onSuccess() {
+                                // фото загружено
+                            }
+
+                            @Override
+                            public void onError(Exception e) {
+                                showFallbackPaw(tileRes);
+                            }
+                        });
+            } else {
+                Picasso.get().cancelRequest(photo);
+                showFallbackPaw(tileRes);
             }
+
+            itemView.setOnClickListener(v -> listener.onEncounterClick(encounter));
+        }
+
+        private void showFallbackPaw(int tileRes) {
             photo.setImageDrawable(null);
             photo.setVisibility(View.GONE);
             paw.setVisibility(View.VISIBLE);
@@ -94,63 +131,6 @@ public class EncounterAdapter extends RecyclerView.Adapter<EncounterAdapter.Hold
             } else {
                 paw.setColorFilter(itemView.getContext().getColor(R.color.colorTextPrimary));
             }
-        }
-
-        private static Bitmap decodeThumb(String path) {
-            if (path == null || path.isEmpty()) {
-                return null;
-            }
-            File file = new File(path);
-            if (!file.isFile()) {
-                return null;
-            }
-            BitmapFactory.Options bounds = new BitmapFactory.Options();
-            bounds.inJustDecodeBounds = true;
-            BitmapFactory.decodeFile(file.getAbsolutePath(), bounds);
-            int sample = 1;
-            int maxSide = Math.max(bounds.outWidth, bounds.outHeight);
-            while (maxSide / sample > 480) {
-                sample *= 2;
-            }
-            BitmapFactory.Options options = new BitmapFactory.Options();
-            options.inSampleSize = Math.max(sample, 1);
-            Bitmap bitmap = BitmapFactory.decodeFile(file.getAbsolutePath(), options);
-            if (bitmap == null) {
-                return null;
-            }
-            return rotate(bitmap, file.getAbsolutePath());
-        }
-
-        private static Bitmap rotate(Bitmap bitmap, String path) {
-            int degrees;
-            try {
-                ExifInterface exif = new ExifInterface(path);
-                int orientation = exif.getAttributeInt(
-                        ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
-                switch (orientation) {
-                    case ExifInterface.ORIENTATION_ROTATE_90:
-                        degrees = 90;
-                        break;
-                    case ExifInterface.ORIENTATION_ROTATE_180:
-                        degrees = 180;
-                        break;
-                    case ExifInterface.ORIENTATION_ROTATE_270:
-                        degrees = 270;
-                        break;
-                    default:
-                        return bitmap;
-                }
-            } catch (IOException e) {
-                return bitmap;
-            }
-            Matrix matrix = new Matrix();
-            matrix.postRotate(degrees);
-            Bitmap rotated = Bitmap.createBitmap(
-                    bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
-            if (rotated != bitmap) {
-                bitmap.recycle();
-            }
-            return rotated;
         }
     }
 }

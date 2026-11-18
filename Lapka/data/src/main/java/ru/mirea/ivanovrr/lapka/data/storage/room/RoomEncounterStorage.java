@@ -22,12 +22,17 @@ public class RoomEncounterStorage implements EncounterStorage {
     }
 
     @Override
-    public List<EncounterEntity> getAll() {
-        return dao.getAll();
+    public boolean updateDetails(String id, String userId, String petName, String location, String note) {
+        return dao.updateDetails(id, userId, petName, location, note) > 0;
     }
 
     @Override
-    public boolean delete(String id) {
-        return dao.deleteById(id) > 0;
+    public List<EncounterEntity> getByUser(String userId) {
+        return dao.getByUser(userId);
+    }
+
+    @Override
+    public boolean delete(String id, String userId) {
+        return dao.deleteById(id, userId) > 0;
     }
 }

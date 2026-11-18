@@ -5,13 +5,14 @@ import ru.mirea.ivanovrr.lapka.data.firebase.AuthUserDto;
 import ru.mirea.ivanovrr.lapka.data.firebase.FirebaseAuthSource;
 import ru.mirea.ivanovrr.lapka.data.storage.UserStorage;
 import ru.mirea.ivanovrr.lapka.data.storage.models.UserStorageModel;
+import ru.mirea.ivanovrr.lapka.domain.models.ActionResult;
 import ru.mirea.ivanovrr.lapka.domain.models.AuthResult;
 import ru.mirea.ivanovrr.lapka.domain.models.User;
 import ru.mirea.ivanovrr.lapka.domain.repository.AuthRepository;
 
 /**
- * Авторизация: сам вход выполняет Firebase, а данные о клиенте (uid, почта, имя,
- * время последнего входа) кладутся в SharedPreferences через UserStorage.
+ * Авторизация: операции выполняет Firebase, а данные о клиенте (uid, почта, имя,
+ * время последнего входа) хранятся в SharedPreferences через UserStorage.
  */
 public class AuthRepositoryImpl implements AuthRepository {
 
@@ -48,6 +49,28 @@ public class AuthRepositoryImpl implements AuthRepository {
     }
 
     @Override
+    public ActionResult resetPassword(String email) {
+        try {
+            authSource.sendPasswordReset(email);
+            return ActionResult.success("Письмо для сброса пароля отправлено на " + email);
+        } catch (AuthSourceException e) {
+            return ActionResult.failure(e.getMessage());
+        }
+    }
+
+    @Override
+    public AuthResult updateDisplayName(String name) {
+        try {
+            AuthUserDto user = authSource.updateDisplayName(name);
+            UserStorageModel stored = mapToStorage(user);
+            userStorage.save(stored);
+            return AuthResult.success(mapToDomain(stored));
+        } catch (AuthSourceException e) {
+            return AuthResult.failure(e.getMessage());
+        }
+    }
+
+    @Override
     public User getCurrentUser() {
         AuthUserDto firebaseUser = authSource.getCurrentUser();
         if (firebaseUser == null) {
@@ -56,7 +79,6 @@ public class AuthRepositoryImpl implements AuthRepository {
         }
         UserStorageModel stored = userStorage.get();
         if (stored == null || !stored.getUid().equals(firebaseUser.uid)) {
-            // сессия в Firebase есть, а локальной записи нет — восстанавливаем её
             stored = mapToStorage(firebaseUser);
             userStorage.save(stored);
         }
@@ -72,7 +94,6 @@ public class AuthRepositoryImpl implements AuthRepository {
     private UserStorageModel mapToStorage(AuthUserDto user) {
         String name = user.displayName;
         if (name == null || name.trim().isEmpty()) {
-            // у пользователей, созданных в консоли Firebase, имени нет — берём начало почты
             String email = user.email == null ? "" : user.email;
             int at = email.indexOf('@');
             name = at > 0 ? email.substring(0, at) : email;

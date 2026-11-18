@@ -3,8 +3,11 @@ package ru.mirea.ivanovrr.lapka.presentation;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -23,14 +26,19 @@ import androidx.navigation.fragment.NavHostFragment;
 import ru.mirea.ivanovrr.lapka.R;
 
 /**
- * Хост экранов. Нижняя пилюля: Распознать, Альбом, Профиль.
- * Карточка породы открывается поверх и прячет меню.
+ * Хост экранов с Navigation Component.
+ * Нижняя панель: Породы, Распознать, Альбом, Профиль.
+ * Вложенные карточки (порода, распознавание, детали встречи) скрывают нижнее меню.
  */
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = MainActivity.class.getSimpleName();
+    public static final String EXTRA_WELCOME_MESSAGE = "extra_welcome_message";
 
     private NavController navController;
+    private TextView toastBanner;
+    private final Handler toastHandler = new Handler(Looper.getMainLooper());
+    private Runnable hideToastRunnable;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,10 +58,17 @@ public class MainActivity extends AppCompatActivity {
 
         View bottomWrap = findViewById(R.id.bottomNavWrap);
         int baseBottom = bottomWrap.getPaddingBottom();
+        toastBanner = findViewById(R.id.toastBanner);
+        int baseBannerBottom = ((ViewGroup.MarginLayoutParams) toastBanner.getLayoutParams()).bottomMargin;
+
         ViewCompat.setOnApplyWindowInsetsListener(bottomWrap, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(),
                     baseBottom + bars.bottom);
+            ViewGroup.MarginLayoutParams lp =
+                    (ViewGroup.MarginLayoutParams) toastBanner.getLayoutParams();
+            lp.bottomMargin = baseBannerBottom + bars.bottom;
+            toastBanner.setLayoutParams(lp);
             return insets;
         });
 
@@ -62,18 +77,61 @@ public class MainActivity extends AppCompatActivity {
         navController = host.getNavController();
         navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
             int id = destination.getId();
-            boolean topLevel = id == R.id.recognizeFragment
+            boolean topLevel = id == R.id.breedsFragment
+                    || id == R.id.recognizeFragment
                     || id == R.id.albumFragment
                     || id == R.id.profileFragment;
             bottomWrap.setVisibility(topLevel ? View.VISIBLE : View.GONE);
             selectTab(id);
-            boolean coral = id == R.id.breedFragment;
-            setLightStatusBar(!coral);
+            boolean darkTop = id == R.id.breedFragment || id == R.id.encounterDetailsFragment;
+            setLightStatusBar(!darkTop);
         });
 
+        findViewById(R.id.navBreeds).setOnClickListener(v -> openTab(R.id.breedsFragment));
         findViewById(R.id.navRecognize).setOnClickListener(v -> openTab(R.id.recognizeFragment));
         findViewById(R.id.navAlbum).setOnClickListener(v -> openTab(R.id.albumFragment));
         findViewById(R.id.navProfile).setOnClickListener(v -> openTab(R.id.profileFragment));
+
+        String welcome = getIntent().getStringExtra(EXTRA_WELCOME_MESSAGE);
+        if (welcome != null && !welcome.isEmpty()) {
+            showMessage(welcome);
+        }
+    }
+
+    public void showMessage(CharSequence message) {
+        if (toastBanner == null || message == null || message.length() == 0) {
+            return;
+        }
+        if (hideToastRunnable != null) {
+            toastHandler.removeCallbacks(hideToastRunnable);
+        }
+        toastBanner.animate().cancel();
+        toastBanner.setText(message);
+        if (toastBanner.getVisibility() != View.VISIBLE) {
+            toastBanner.setAlpha(0f);
+            toastBanner.setTranslationY(24f);
+            toastBanner.setVisibility(View.VISIBLE);
+        }
+        toastBanner.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(180)
+                .start();
+        hideToastRunnable = () -> toastBanner.animate()
+                .alpha(0f)
+                .translationY(16f)
+                .setDuration(200)
+                .withEndAction(() -> toastBanner.setVisibility(View.GONE))
+                .start();
+        toastHandler.postDelayed(hideToastRunnable, 2200);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (hideToastRunnable != null) {
+            toastHandler.removeCallbacks(hideToastRunnable);
+        }
+        super.onDestroy();
     }
 
     void setLightStatusBar(boolean lightBackground) {
@@ -82,11 +140,10 @@ public class MainActivity extends AppCompatActivity {
         controller.setAppearanceLightStatusBars(lightBackground);
     }
 
-    private void openTab(int destinationId) {
+    void openTab(int destinationId) {
         NavOptions.Builder options = new NavOptions.Builder()
                 .setLaunchSingleTop(true)
-                .setPopUpTo(R.id.recognizeFragment, false, true);
-        // «Распознать» всегда открывает новый снимок, а не прошлую карточку породы.
+                .setPopUpTo(R.id.breedsFragment, false, true);
         if (destinationId != R.id.recognizeFragment) {
             options.setRestoreState(true);
         }
@@ -94,6 +151,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void selectTab(int destinationId) {
+        styleTab(R.id.navBreedsBg, R.id.navBreedsIcon, R.id.navBreedsLabel,
+                destinationId == R.id.breedsFragment);
         styleTab(R.id.navRecognizeBg, R.id.navRecognizeIcon, R.id.navRecognizeLabel,
                 destinationId == R.id.recognizeFragment);
         styleTab(R.id.navAlbumBg, R.id.navAlbumIcon, R.id.navAlbumLabel,
@@ -110,6 +169,7 @@ public class MainActivity extends AppCompatActivity {
         int color = getColor(selected ? R.color.colorTextPrimary : R.color.colorTextSecondary);
         icon.setColorFilter(color);
         label.setTextColor(color);
-        label.setTypeface(label.getTypeface(), selected ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+        label.setTypeface(label.getTypeface(),
+                selected ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
     }
 }

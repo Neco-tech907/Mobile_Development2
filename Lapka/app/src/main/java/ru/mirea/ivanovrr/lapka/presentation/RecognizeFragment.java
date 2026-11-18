@@ -1,6 +1,6 @@
 package ru.mirea.ivanovrr.lapka.presentation;
 
-import android.graphics.Bitmap;
+import android.content.ActivityNotFoundException;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -11,6 +11,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
@@ -22,20 +23,28 @@ import java.io.InputStream;
 
 import ru.mirea.ivanovrr.lapka.R;
 
-/** Экран 04: камера, снимок или галерея, затем распознавание. */
+/**
+ * Экран распознавания: полноразмерное фото через FileProvider или выбор из галереи,
+ * затем переход к TFLite-классификации.
+ */
 public class RecognizeFragment extends Fragment {
 
-    private final ActivityResultLauncher<Void> takePreview =
-            registerForActivityResult(new ActivityResultContracts.TakePicturePreview(), bitmap -> {
-                if (bitmap != null) {
-                    saveCamera(bitmap);
+    private File pendingCameraFile;
+
+    private final ActivityResultLauncher<Uri> takePicture =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), saved -> {
+                if (Boolean.TRUE.equals(saved) && pendingCameraFile != null
+                        && pendingCameraFile.isFile() && pendingCameraFile.length() > 0) {
+                    openRecognizing(pendingCameraFile);
                 }
             });
 
     private final ActivityResultLauncher<String> cameraPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
-                if (granted) {
-                    takePreview.launch(null);
+                if (Boolean.TRUE.equals(granted)) {
+                    launchFullResCamera();
+                } else {
+                    LapkaToast.show(this, R.string.recognize_permission_denied);
                 }
             });
 
@@ -61,19 +70,21 @@ public class RecognizeFragment extends Fragment {
         view.findViewById(R.id.buttonGallery).setOnClickListener(v -> pickGallery.launch("image/*"));
     }
 
-    private void saveCamera(Bitmap bitmap) {
-        File file = photoFile();
-        if (file == null) {
+    private void launchFullResCamera() {
+        if (getContext() == null) {
             return;
         }
-        try (FileOutputStream out = new FileOutputStream(file)) {
-            if (!bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out)) {
-                return;
-            }
-        } catch (IOException e) {
+        pendingCameraFile = photoFile();
+        if (pendingCameraFile == null) {
             return;
         }
-        openRecognizing(file);
+        String authority = requireContext().getPackageName() + ".fileprovider";
+        Uri photoUri = FileProvider.getUriForFile(requireContext(), authority, pendingCameraFile);
+        try {
+            takePicture.launch(photoUri);
+        } catch (ActivityNotFoundException e) {
+            LapkaToast.show(this, R.string.recognize_camera_unavailable);
+        }
     }
 
     private void saveGallery(Uri uri) {
@@ -101,7 +112,8 @@ public class RecognizeFragment extends Fragment {
         if (getContext() == null) {
             return null;
         }
-        return new File(requireContext().getCacheDir(), "lapka-" + System.currentTimeMillis() + ".jpg");
+        return new File(requireContext().getCacheDir(),
+                "lapka-" + System.currentTimeMillis() + ".jpg");
     }
 
     private void openRecognizing(File file) {

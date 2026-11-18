@@ -22,8 +22,7 @@ import ru.mirea.ivanovrr.lapka.domain.models.DataException;
 import ru.mirea.ivanovrr.lapka.domain.repository.BreedArticleRepository;
 
 /**
- * Сначала статья по имени породы, если её нет — поиск «имя порода».
- * Свой текст остаётся на экране, когда Википедия не ответила.
+ * Сначала запрашивает статью по точному заголовку Википедии, если её нет — ищет «имя порода».
  */
 public class WikipediaBreedRepository implements BreedArticleRepository {
 
@@ -36,6 +35,17 @@ public class WikipediaBreedRepository implements BreedArticleRepository {
     static {
         TITLES.put("шпиц", "Померанский шпиц");
         TITLES.put("лабрадор", "Лабрадор-ретривер");
+        TITLES.put("пемброк-вельш-корги", "Вельш-корги-пемброк");
+        TITLES.put("кардиган-вельш-корги", "Вельш-корги-кардиган");
+        TITLES.put("маламут", "Аляскинский маламут");
+        TITLES.put("самоед", "Самоедская собака");
+        TITLES.put("боксёр", "Немецкий боксёр");
+        TITLES.put("далматин", "Далматин (порода собак)");
+        TITLES.put("бассет", "Бассет-хаунд");
+        TITLES.put("бобтейл", "Бобтейл (порода собак)");
+        TITLES.put("египетская кошка", "Египетская мау");
+        TITLES.put("полосатая кошка", "Табби (окрас кошек)");
+        TITLES.put("тигровая кошка", "Бенгальская кошка (домашняя)");
     }
 
     private final WikiSummaryApi summaryApi;

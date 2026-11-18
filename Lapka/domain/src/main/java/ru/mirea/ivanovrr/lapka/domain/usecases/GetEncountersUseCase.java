@@ -4,10 +4,11 @@ import java.util.Collections;
 import java.util.List;
 
 import ru.mirea.ivanovrr.lapka.domain.models.Encounter;
+import ru.mirea.ivanovrr.lapka.domain.models.User;
 import ru.mirea.ivanovrr.lapka.domain.repository.AuthRepository;
 import ru.mirea.ivanovrr.lapka.domain.repository.EncounterRepository;
 
-/** Гость альбома не имеет — возвращаем пустой список. */
+/** Гость альбома не имеет — возвращаем пустой список; у пользователя — только его встречи. */
 public class GetEncountersUseCase {
     private final EncounterRepository encounterRepository;
     private final AuthRepository authRepository;
@@ -19,9 +20,10 @@ public class GetEncountersUseCase {
     }
 
     public List<Encounter> execute() {
-        if (authRepository.getCurrentUser() == null) {
+        User user = authRepository.getCurrentUser();
+        if (user == null) {
             return Collections.emptyList();
         }
-        return encounterRepository.getEncounters();
+        return encounterRepository.getEncounters(user.getId());
     }
 }

@@ -1,129 +1,191 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900" font-family="Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjMWMwMTI4MC03YTYwLTQzYzctYmQyNS01NmFkZTVmNDg5Y2MAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHRqDQ5lLNHl95r/bOsryA0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxYjg2YzQ5OC1kNTY5LTRlYTAtOTVjZC03ODMxODAxNGRiMzVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoejwu7zjYJTMQ2/yueKOeOwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggKjMQu5lnErxFLhTIXx+tpfqEY6tZwBcjNw39rfZvdkukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJD/5KY/eZzPUkqFlbXRNkAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRNAAAAAAAAAAAAAAAAAGRoYXNoWCA64LjHxuJ6lBAwrAIuCuh0BgEABfORhJTh0gKXDrkvo2RuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBjCZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmMxYzAxMjgwLTdhNjAtNDNjNy1iZDI1LTU2YWRlNWY0ODljYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM0YTZhN2RhLWI1ODYtNDcwZC1iMzhjLWE2MmEyNWFhYjJiYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAqMxC7mWcSvEUuFMhfH62l+oRjq1nAFyM3Df2t9m92S6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggtmV5CnFH66nK3S+IdUFZQRCCySFFCWqg4CnoWghA87eiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggVlFiCR581oAHdh7rEW29H2+/S3NKGQ2FNHghvHN5QIh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKN5++o5gczwTnsCpsf1oZPIU6oK07oCiktuSuTQHocRJZG17ECHunFSqWNsxiNVbsskaQBvzKjuoylqa9FMKKY=</c2pa:manifest></metadata>
-<rect width="1800" height="900" fill="#ffffff"/>
-<rect x="280" y="60" width="1200" height="800" fill="#FAFBFC" stroke="#111827" stroke-width="2"/>
-<line x1="280" y1="96" x2="1480" y2="96" stroke="#111827" stroke-width="2"/>
-<text x="880.0" y="85.0" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Lapka</text>
-<ellipse cx="425.0" cy="141.0" rx="105.0" ry="35.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
-<text x="425.0" y="145.0" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Зарегистрироваться</text>
-<ellipse cx="425.0" cy="245.0" rx="105.0" ry="35.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
-<text x="425.0" y="249.0" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Войти</text>
-<ellipse cx="425.0" cy="380.0" rx="105.0" ry="40.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
-<text x="425.0" y="376.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Распознать породу</text>
-<text x="425.0" y="391.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">по фото</text>
-<ellipse cx="425.0" cy="515.0" rx="105.0" ry="35.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
-<text x="425.0" y="519.0" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Просмотреть профиль</text>
-<ellipse cx="425.0" cy="650.0" rx="105.0" ry="40.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
-<text x="425.0" y="646.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Просмотреть</text>
-<text x="425.0" y="661.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">альбом встреч</text>
-<ellipse cx="750.0" cy="135.0" rx="110.0" ry="35.0" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.6" stroke-dasharray="8,8"/>
-<text x="750.0" y="131.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Классифицировать снимок</text>
-<text x="750.0" y="146.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">моделью TFLite</text>
-<ellipse cx="750.0" cy="235.0" rx="110.0" ry="40.0" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.6" stroke-dasharray="8,8"/>
-<text x="750.0" y="231.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Сделать фото или</text>
-<text x="750.0" y="246.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">выбрать из галереи</text>
-<ellipse cx="750.0" cy="380.0" rx="110.0" ry="40.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
-<text x="750.0" y="376.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Просмотреть</text>
-<text x="750.0" y="391.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">информацию о породе</text>
-<ellipse cx="750.0" cy="515.0" rx="110.0" ry="35.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
-<text x="750.0" y="519.0" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Выйти</text>
-<ellipse cx="750.0" cy="650.0" rx="110.0" ry="40.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
-<text x="750.0" y="646.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Сохранить встречу</text>
-<text x="750.0" y="661.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">в альбом</text>
-<ellipse cx="1010.0" cy="380.0" rx="110.0" ry="40.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
-<text x="1010.0" y="376.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Найти приюты</text>
-<text x="1010.0" y="391.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">с этой породой</text>
-<ellipse cx="1010.0" cy="515.0" rx="110.0" ry="35.0" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.6" stroke-dasharray="8,8"/>
-<text x="1010.0" y="511.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Отфильтровать</text>
-<text x="1010.0" y="526.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">каталог по породе</text>
-<ellipse cx="1285.0" cy="380.0" rx="105.0" ry="40.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
-<text x="1285.0" y="376.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Открыть страницу</text>
-<text x="1285.0" y="391.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">приюта</text>
-<ellipse cx="1285.0" cy="515.0" rx="105.0" ry="35.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
-<text x="1285.0" y="511.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Открыть карточку</text>
-<text x="1285.0" y="526.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">питомца</text>
-<ellipse cx="1285.0" cy="635.0" rx="105.0" ry="35.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
-<text x="1285.0" y="631.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Оставить отзыв</text>
-<text x="1285.0" y="646.5" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">о приюте</text>
-<rect x="640" y="720" width="420" height="110" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
-<text x="650.0" y="754.7" text-anchor="start" font-size="11" font-weight="400" fill="#111827">белый — доступно гостю и авторизованному пользователю</text>
-<text x="650.0" y="770.7" text-anchor="start" font-size="11" font-weight="400" fill="#111827">голубой — доступно только авторизованному пользователю</text>
-<text x="650.0" y="786.7" text-anchor="start" font-size="11" font-weight="400" fill="#111827">серый пунктир — вспомогательный (включаемый) вариант использования</text>
-<text x="650.0" y="802.7" text-anchor="start" font-size="11" font-weight="400" fill="#111827">актёр-система — внешний сервис, отдающий данные в формате JSON</text>
-<circle cx="127.0" cy="321.0" r="11" fill="#fff" stroke="#111827" stroke-width="1.7"/>
-<line x1="127.0" y1="332.0" x2="127.0" y2="353.4" stroke="#111827" stroke-width="1.7"/>
-<line x1="109.0" y1="343.0" x2="145.0" y2="343.0" stroke="#111827" stroke-width="1.7"/>
-<line x1="127.0" y1="353.4" x2="112.0" y2="380.0" stroke="#111827" stroke-width="1.7"/>
-<line x1="127.0" y1="353.4" x2="142.0" y2="380.0" stroke="#111827" stroke-width="1.7"/>
-<text x="127.0" y="398.0" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">Гость</text>
-<circle cx="127.0" cy="671.0" r="11" fill="#fff" stroke="#111827" stroke-width="1.7"/>
-<line x1="127.0" y1="682.0" x2="127.0" y2="703.4" stroke="#111827" stroke-width="1.7"/>
-<line x1="109.0" y1="693.0" x2="145.0" y2="693.0" stroke="#111827" stroke-width="1.7"/>
-<line x1="127.0" y1="703.4" x2="112.0" y2="730.0" stroke="#111827" stroke-width="1.7"/>
-<line x1="127.0" y1="703.4" x2="142.0" y2="730.0" stroke="#111827" stroke-width="1.7"/>
-<text x="127.0" y="748.0" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">Авторизованный</text>
-<text x="127.0" y="766.0" text-anchor="middle" font-size="13" font-weight="400" fill="#111827">пользователь</text>
-<circle cx="1577.0" cy="281.0" r="11" fill="#fff" stroke="#111827" stroke-width="1.7"/>
-<line x1="1577.0" y1="292.0" x2="1577.0" y2="313.4" stroke="#111827" stroke-width="1.7"/>
-<line x1="1559.0" y1="303.0" x2="1595.0" y2="303.0" stroke="#111827" stroke-width="1.7"/>
-<line x1="1577.0" y1="313.4" x2="1562.0" y2="340.0" stroke="#111827" stroke-width="1.7"/>
-<line x1="1577.0" y1="313.4" x2="1592.0" y2="340.0" stroke="#111827" stroke-width="1.7"/>
-<text x="1577.0" y="358.0" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">Сервис пород</text>
-<text x="1577.0" y="375.0" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">«система» JSON API</text>
-<circle cx="1577.0" cy="751.0" r="11" fill="#fff" stroke="#111827" stroke-width="1.7"/>
-<line x1="1577.0" y1="762.0" x2="1577.0" y2="783.4" stroke="#111827" stroke-width="1.7"/>
-<line x1="1559.0" y1="773.0" x2="1595.0" y2="773.0" stroke="#111827" stroke-width="1.7"/>
-<line x1="1577.0" y1="783.4" x2="1562.0" y2="810.0" stroke="#111827" stroke-width="1.7"/>
-<line x1="1577.0" y1="783.4" x2="1592.0" y2="810.0" stroke="#111827" stroke-width="1.7"/>
-<text x="1577.0" y="828.0" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">Каталог приютов и питомцев</text>
-<text x="1577.0" y="845.0" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">«система» JSON API</text>
-<polyline points="150.0,329.3 379.0,172.5" fill="none" stroke="#111827" stroke-width="1.4"/>
-<polyline points="150.0,337.3 351.0,269.8" fill="none" stroke="#111827" stroke-width="1.4"/>
-<polyline points="150.0,347.7 324.7,368.2" fill="none" stroke="#111827" stroke-width="1.4"/>
-<polyline points="150.0,358.1 372.0,484.8" fill="none" stroke="#111827" stroke-width="1.4"/>
-<polyline points="150.0,691.5 327.4,664.7" fill="none" stroke="#1D4ED8" stroke-width="1.4"/>
-<polyline points="104.0,695.0 60.0,695.0 60.0,345.0 104.0,345.0" fill="none" stroke="#111827" stroke-width="1.4"/>
-<polygon points="104.0,345.0 90.9,349.9 90.9,340.1" fill="#fff" stroke="#111827" stroke-width="1.5"/>
-<polyline points="1554.0,305.0 1510.0,305.0 790.0,305.0 770.9,340.7" fill="none" stroke="#111827" stroke-width="1.4"/>
-<polyline points="1554.0,775.0 1510.0,775.0 1100.0,775.0 1022.0,549.8" fill="none" stroke="#111827" stroke-width="1.4"/>
-<polyline points="493.2,349.6 680.5,266.0" fill="none" stroke="#111827" stroke-width="1.4" stroke-dasharray="7,5"/>
-<polyline points="672.5,274.9 680.5,266.0 668.5,266.0" fill="none" stroke="#111827" stroke-width="1.5"/>
-<rect x="558.9" y="297.8" width="55.8" height="17" fill="#fff"/>
-<text x="586.8" y="310.8" text-anchor="middle" font-size="11" fill="#111827" font-style="italic">«include»</text>
-<polyline points="472.4,344.3 707.2,167.2" fill="none" stroke="#111827" stroke-width="1.4" stroke-dasharray="7,5"/>
-<polyline points="701.4,177.7 707.2,167.2 695.5,169.9" fill="none" stroke="#111827" stroke-width="1.5"/>
-<rect x="561.9" y="245.8" width="55.8" height="17" fill="#fff"/>
-<text x="589.8" y="258.8" text-anchor="middle" font-size="11" fill="#111827" font-style="italic">«include»</text>
-<polyline points="530.0,380.0 640.0,380.0" fill="none" stroke="#111827" stroke-width="1.4" stroke-dasharray="7,5"/>
-<polyline points="629.0,384.9 640.0,380.0 629.0,375.1" fill="none" stroke="#111827" stroke-width="1.5"/>
-<rect x="557.1" y="370.0" width="55.8" height="17" fill="#fff"/>
-<text x="585.0" y="383.0" text-anchor="middle" font-size="11" fill="#111827" font-style="italic">«include»</text>
-<polyline points="1010.0,420.0 1010.0,480.0" fill="none" stroke="#111827" stroke-width="1.4" stroke-dasharray="7,5"/>
-<polyline points="1005.1,469.0 1010.0,480.0 1014.9,469.0" fill="none" stroke="#111827" stroke-width="1.5"/>
-<rect x="982.1" y="440.0" width="55.8" height="17" fill="#fff"/>
-<text x="1010.0" y="453.0" text-anchor="middle" font-size="11" fill="#111827" font-style="italic">«include»</text>
-<polyline points="900.0,380.0 860.0,380.0" fill="none" stroke="#111827" stroke-width="1.4" stroke-dasharray="7,5"/>
-<polyline points="871.0,375.1 860.0,380.0 871.0,384.9" fill="none" stroke="#111827" stroke-width="1.5"/>
-<rect x="855.2" y="370.0" width="49.6" height="17" fill="#fff"/>
-<text x="880.0" y="383.0" text-anchor="middle" font-size="11" fill="#111827" font-style="italic">«extend»</text>
-<polyline points="1180.0,380.0 1120.0,380.0" fill="none" stroke="#111827" stroke-width="1.4" stroke-dasharray="7,5"/>
-<polyline points="1131.0,375.1 1120.0,380.0 1131.0,384.9" fill="none" stroke="#111827" stroke-width="1.5"/>
-<rect x="1125.2" y="370.0" width="49.6" height="17" fill="#fff"/>
-<text x="1150.0" y="383.0" text-anchor="middle" font-size="11" fill="#111827" font-style="italic">«extend»</text>
-<polyline points="705.9,613.4 468.8,416.4" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-dasharray="7,5"/>
-<polyline points="480.3,419.6 468.8,416.4 474.1,427.1" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
-<rect x="562.5" y="504.9" width="49.6" height="17" fill="#fff"/>
-<text x="587.3" y="517.9" text-anchor="middle" font-size="11" fill="#1D4ED8" font-style="italic">«extend»</text>
-<polyline points="640.0,515.0 530.0,515.0" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-dasharray="7,5"/>
-<polyline points="541.0,510.1 530.0,515.0 541.0,519.9" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
-<rect x="560.2" y="505.0" width="49.6" height="17" fill="#fff"/>
-<text x="585.0" y="518.0" text-anchor="middle" font-size="11" fill="#1D4ED8" font-style="italic">«extend»</text>
-<polyline points="1285.0,480.0 1285.0,420.0" fill="none" stroke="#111827" stroke-width="1.4" stroke-dasharray="7,5"/>
-<polyline points="1289.9,431.0 1285.0,420.0 1280.1,431.0" fill="none" stroke="#111827" stroke-width="1.5"/>
-<rect x="1260.2" y="440.0" width="49.6" height="17" fill="#fff"/>
-<text x="1285.0" y="453.0" text-anchor="middle" font-size="11" fill="#111827" font-style="italic">«extend»</text>
-<polyline points="1390.0,635.0 1420.0,635.0 1420.0,380.0 1390.0,380.0" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-dasharray="7,5"/>
-<polyline points="1401.0,375.1 1390.0,380.0 1401.0,384.9" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
-<rect x="1395.2" y="497.5" width="49.6" height="17" fill="#fff"/>
-<text x="1420.0" y="510.5" text-anchor="middle" font-size="11" fill="#1D4ED8" font-style="italic">«extend»</text>
-<text x="850.0" y="27.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">Диаграмма вариантов использования — Lapka</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1980" height="1040" viewBox="0 0 1980 1040" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1980" height="1040" fill="#FFFFFF"/>
+<text x="990.0" y="33.3" text-anchor="middle" font-size="21" font-weight="700" fill="#111827">Диаграмма вариантов использования — Lapka</text>
+<rect x="255" y="56" width="1365" height="945" fill="#FAFBFC" stroke="#111827" stroke-width="2"/>
+<line x1="255" y1="92" x2="1620" y2="92" stroke="#111827" stroke-width="2"/>
+<text x="937.5" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">Lapka (Android: справочник 697 пород, TFLite-распознавание и альбом встреч)</text>
+<circle cx="112.0" cy="307" r="9" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<line x1="112.0" y1="316" x2="112.0" y2="341" stroke="#111827" stroke-width="1.5"/>
+<line x1="95" y1="324" x2="129" y2="324" stroke="#111827" stroke-width="1.5"/>
+<line x1="112.0" y1="341" x2="97" y2="365" stroke="#111827" stroke-width="1.5"/>
+<line x1="112.0" y1="341" x2="127" y2="365" stroke="#111827" stroke-width="1.5"/>
+<text x="112.0" y="381" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">Гость</text>
+<circle cx="112.0" cy="772" r="9" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<line x1="112.0" y1="781" x2="112.0" y2="806" stroke="#111827" stroke-width="1.5"/>
+<line x1="95" y1="789" x2="129" y2="789" stroke="#111827" stroke-width="1.5"/>
+<line x1="112.0" y1="806" x2="97" y2="830" stroke="#111827" stroke-width="1.5"/>
+<line x1="112.0" y1="806" x2="127" y2="830" stroke="#111827" stroke-width="1.5"/>
+<text x="112.0" y="846" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">Авторизованный</text>
+<text x="112.0" y="862" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">пользователь</text>
+<circle cx="1772.0" cy="130" r="9" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<line x1="1772.0" y1="139" x2="1772.0" y2="164" stroke="#111827" stroke-width="1.5"/>
+<line x1="1755" y1="147" x2="1789" y2="147" stroke="#111827" stroke-width="1.5"/>
+<line x1="1772.0" y1="164" x2="1757" y2="188" stroke="#111827" stroke-width="1.5"/>
+<line x1="1772.0" y1="164" x2="1787" y2="188" stroke="#111827" stroke-width="1.5"/>
+<text x="1772.0" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#111827">Firebase Auth</text>
+<text x="1772.0" y="219" text-anchor="middle" font-size="12" font-weight="400" fill="#6B7280">«система»</text>
+<circle cx="1772.0" cy="367" r="9" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<line x1="1772.0" y1="376" x2="1772.0" y2="401" stroke="#111827" stroke-width="1.5"/>
+<line x1="1755" y1="384" x2="1789" y2="384" stroke="#111827" stroke-width="1.5"/>
+<line x1="1772.0" y1="401" x2="1757" y2="425" stroke="#111827" stroke-width="1.5"/>
+<line x1="1772.0" y1="401" x2="1787" y2="425" stroke="#111827" stroke-width="1.5"/>
+<text x="1772.0" y="441" text-anchor="middle" font-size="12" font-weight="600" fill="#111827">TheDogAPI / TheCatAPI</text>
+<text x="1772.0" y="456" text-anchor="middle" font-size="12" font-weight="400" fill="#6B7280">«система» JSON API</text>
+<circle cx="1772.0" cy="509" r="9" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<line x1="1772.0" y1="518" x2="1772.0" y2="543" stroke="#111827" stroke-width="1.5"/>
+<line x1="1755" y1="526" x2="1789" y2="526" stroke="#111827" stroke-width="1.5"/>
+<line x1="1772.0" y1="543" x2="1757" y2="567" stroke="#111827" stroke-width="1.5"/>
+<line x1="1772.0" y1="543" x2="1787" y2="567" stroke="#111827" stroke-width="1.5"/>
+<text x="1772.0" y="583" text-anchor="middle" font-size="12" font-weight="600" fill="#111827">Википедия</text>
+<text x="1772.0" y="598" text-anchor="middle" font-size="12" font-weight="400" fill="#6B7280">«система» REST API</text>
+<ellipse cx="402.5" cy="139.0" rx="107.5" ry="31.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<text x="402.5" y="141.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Зарегистрироваться</text>
+<ellipse cx="402.5" cy="227.0" rx="107.5" ry="31.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<text x="402.5" y="229.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Войти в аккаунт</text>
+<ellipse cx="402.5" cy="346.0" rx="107.5" ry="38.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<text x="402.5" y="340.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Просмотреть каталог</text>
+<text x="402.5" y="356.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">пород собак и кошек</text>
+<ellipse cx="402.5" cy="483.0" rx="107.5" ry="38.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<text x="402.5" y="477.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Распознать породу</text>
+<text x="402.5" y="493.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">по фото</text>
+<ellipse cx="405.0" cy="631.0" rx="110.0" ry="36.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<text x="405.0" y="625.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Просмотреть профиль</text>
+<text x="405.0" y="641.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">(статистика, коллекции)</text>
+<ellipse cx="407.5" cy="794.0" rx="112.5" ry="39.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="407.5" y="788.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Просмотреть и отсортировать</text>
+<text x="407.5" y="804.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">альбом встреч</text>
+<ellipse cx="742.5" cy="227.0" rx="107.5" ry="33.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<text x="742.5" y="221.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Сбросить пароль</text>
+<text x="742.5" y="237.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">по email</text>
+<ellipse cx="742.5" cy="324.0" rx="122.5" ry="38.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<text x="742.5" y="318.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Поиск и фильтрация пород</text>
+<text x="742.5" y="334.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">(вид, коллекция, вес, срок жизни)</text>
+<ellipse cx="745.0" cy="435.0" rx="110.0" ry="35.0" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.5" stroke-dasharray="8,6"/>
+<text x="745.0" y="429.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Сделать фото (камера)</text>
+<text x="745.0" y="445.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">или выбрать из галереи</text>
+<ellipse cx="745.0" cy="525.0" rx="110.0" ry="35.0" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.5" stroke-dasharray="8,6"/>
+<text x="745.0" y="519.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Классифицировать снимок</text>
+<text x="745.0" y="535.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">моделью TFLite (топ-3)</text>
+<ellipse cx="742.5" cy="626.0" rx="117.5" ry="36.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="742.5" y="620.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Настройки: имя профиля,</text>
+<text x="742.5" y="636.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">очистка кеша, о приложении</text>
+<ellipse cx="745.0" cy="706.0" rx="110.0" ry="28.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="745.0" y="708.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Выйти из аккаунта</text>
+<ellipse cx="742.5" cy="795.0" rx="112.5" ry="37.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="742.5" y="789.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Редактировать детали</text>
+<text x="742.5" y="805.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">или удалить встречу</text>
+<ellipse cx="1102.5" cy="159.0" rx="112.5" ry="34.0" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.5" stroke-dasharray="8,6"/>
+<text x="1102.5" y="153.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Проверить и обновить</text>
+<text x="1102.5" y="169.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">учётную запись</text>
+<ellipse cx="1102.5" cy="312.0" rx="112.5" ry="37.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<text x="1102.5" y="306.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Сравнить две породы</text>
+<text x="1102.5" y="322.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">по характеристикам</text>
+<ellipse cx="1102.5" cy="485.0" rx="112.5" ry="40.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+<text x="1102.5" y="479.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Просмотреть карточку</text>
+<text x="1102.5" y="495.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">породы</text>
+<ellipse cx="1102.5" cy="661.0" rx="122.5" ry="41.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="1102.5" y="655.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Сохранить встречу в альбом</text>
+<text x="1102.5" y="671.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">(кличка, место, впечатление)</text>
+<ellipse cx="1452.5" cy="392.0" rx="117.5" ry="37.0" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.5" stroke-dasharray="8,6"/>
+<text x="1452.5" y="386.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Загрузить породы, фото</text>
+<text x="1452.5" y="402.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">и метрики из API</text>
+<ellipse cx="1452.5" cy="532.0" rx="117.5" ry="37.0" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.5" stroke-dasharray="8,6"/>
+<text x="1452.5" y="526.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Загрузить описание</text>
+<text x="1452.5" y="542.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">породы на русском</text>
+<ellipse cx="1452.5" cy="691.0" rx="127.5" ry="41.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="1452.5" y="685.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">Отметить статус породы</text>
+<text x="1452.5" y="701.2" text-anchor="middle" font-size="12" font-weight="400" fill="#111827">(«Хочу завести» / «Мой питомец»)</text>
+<rect x="955" y="855" width="635" height="120" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+<text x="967.0" y="886.9" text-anchor="start" font-size="11" font-weight="700" fill="#111827">Обозначения:</text>
+<text x="967.0" y="901.9" text-anchor="start" font-size="11" font-weight="400" fill="#111827">• белый овал — доступно гостю и авторизованному пользователю</text>
+<text x="967.0" y="916.9" text-anchor="start" font-size="11" font-weight="400" fill="#111827">• голубой овал — доступно только авторизованному пользователю (хранится в Room по user_id)</text>
+<text x="967.0" y="931.9" text-anchor="start" font-size="11" font-weight="400" fill="#111827">• серый пунктир — вспомогательный (включаемый «include») вариант использования</text>
+<text x="967.0" y="946.9" text-anchor="start" font-size="11" font-weight="400" fill="#111827">• актёр-система справа — внешний сервис (Firebase Auth, TheDogAPI / TheCatAPI, Википедия)</text>
+<path d="M 135.0 314.9 L 359.3 167.4" fill="none" stroke="#111827" stroke-width="1.3"/>
+<path d="M 135.0 321.8 L 334.7 251.0" fill="none" stroke="#111827" stroke-width="1.3"/>
+<path d="M 135.0 331.3 L 296.3 340.1" fill="none" stroke="#111827" stroke-width="1.3"/>
+<path d="M 135.0 342.1 L 342.6 451.4" fill="none" stroke="#111827" stroke-width="1.3"/>
+<path d="M 135.0 353.6 L 371.6 596.7" fill="none" stroke="#111827" stroke-width="1.3"/>
+<path d="M 89.0 795.0 L 52.0 795.0 L 52.0 330.0 L 89.0 330.0" fill="none" stroke="#111827" stroke-width="1.6"/>
+<polygon points="89.0,330.0 77.0,336.0 77.0,324.0" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+<path d="M 135.0 794.9 L 295.0 794.4" fill="none" stroke="#1D4ED8" stroke-width="1.4"/>
+<path d="M 635.0 227.0 L 510.0 227.0" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="519.0,222.5 510.0,227.0 519.0,231.5" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="542.7" y="218.0" width="59.6" height="16" rx="3" fill="#FFFFFF"/>
+<text x="572.5" y="230.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«extend»</text>
+<path d="M 509.5 142.1 L 990.5 155.8" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="981.4,160.0 990.5,155.8 981.6,151.0" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="712.1" y="119.0" width="65.8" height="16" rx="3" fill="#FFFFFF"/>
+<text x="745.0" y="131.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«include»</text>
+<path d="M 477.6 204.8 L 575.0 176.0 L 990.6 162.6" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="981.8,167.4 990.6,162.6 981.5,158.4" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="712.1" y="155.0" width="65.8" height="16" rx="3" fill="#FFFFFF"/>
+<text x="745.0" y="167.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«include»</text>
+<path d="M 834.1 209.7 L 1007.1 177.0" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="999.1,183.1 1007.1,177.0 997.4,174.3" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="887.7" y="184.4" width="65.8" height="16" rx="3" fill="#FFFFFF"/>
+<text x="920.6" y="196.4" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«include»</text>
+<path d="M 1749.0 153.2 L 1215.0 158.0" fill="none" stroke="#111827" stroke-width="1.3"/>
+<path d="M 860.0 626.0 L 915.0 626.0 L 915.0 228.0 L 1102.0 228.0 L 1102.3 193.0" fill="none" stroke="#1D4ED8" stroke-width="1.2" stroke-dasharray="10,6"/>
+<polyline points="1106.7,202.0 1102.3,193.0 1097.7,202.0" fill="none" stroke="#1D4ED8" stroke-width="1.2"/>
+<rect x="882.1" y="421.0" width="65.8" height="16" rx="3" fill="#FFFFFF"/>
+<text x="915.0" y="433.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">«include»</text>
+<path d="M 622.6 331.8 L 508.2 339.2" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="516.9,334.1 508.2,339.2 517.5,343.1" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="535.6" y="326.5" width="59.6" height="16" rx="3" fill="#FFFFFF"/>
+<text x="565.4" y="338.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«extend»</text>
+<path d="M 1011.2 290.4 L 925.0 270.0 L 575.0 270.0 L 469.8 316.4" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="476.2,308.6 469.8,316.4 479.8,316.9" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="715.2" y="261.0" width="59.6" height="16" rx="3" fill="#FFFFFF"/>
+<text x="745.0" y="273.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«extend»</text>
+<path d="M 1045.4 450.5 L 935.0 384.0 L 570.0 384.0 L 493.0 366.5" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="502.7,364.1 493.0,366.5 500.8,372.9" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="715.2" y="375.0" width="59.6" height="16" rx="3" fill="#FFFFFF"/>
+<text x="745.0" y="387.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«extend»</text>
+<path d="M 502.5 360.0 L 560.0 368.0 L 1265.0 368.0 L 1343.6 378.1" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="1334.2,381.4 1343.6,378.1 1335.3,372.5" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="1102.1" y="359.0" width="65.8" height="16" rx="3" fill="#FFFFFF"/>
+<text x="1135.0" y="371.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«include»</text>
+<path d="M 502.4 469.0 L 644.3 449.1" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="636.0,454.8 644.3,449.1 634.8,445.9" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="540.5" y="450.1" width="65.8" height="16" rx="3" fill="#FFFFFF"/>
+<text x="573.4" y="462.1" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«include»</text>
+<path d="M 504.1 495.5 L 642.4 512.4" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="632.9,515.8 642.4,512.4 634.0,506.9" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="540.3" y="494.9" width="65.8" height="16" rx="3" fill="#FFFFFF"/>
+<text x="573.2" y="506.9" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«include»</text>
+<path d="M 509.8 481.0 L 560.0 480.0 L 945.0 480.0 L 990.4 481.4" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="981.3,485.7 990.4,481.4 981.6,476.7" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="852.1" y="471.0" width="65.8" height="16" rx="3" fill="#FFFFFF"/>
+<text x="885.0" y="483.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«include»</text>
+<path d="M 1036.8 626.4 L 945.0 578.0 L 565.0 578.0 L 458.1 515.5" fill="none" stroke="#1D4ED8" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="468.2,516.2 458.1,515.5 463.6,523.9" fill="none" stroke="#1D4ED8" stroke-width="1.3"/>
+<rect x="790.2" y="569.0" width="59.6" height="16" rx="3" fill="#FFFFFF"/>
+<text x="820.0" y="581.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">«extend»</text>
+<path d="M 1192.6 461.1 L 1362.7 415.9" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="1355.2,422.5 1362.7,415.9 1352.8,413.8" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="1244.8" y="429.5" width="65.8" height="16" rx="3" fill="#FFFFFF"/>
+<text x="1277.7" y="441.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«include»</text>
+<path d="M 1207.7 499.1 L 1344.4 517.5" fill="none" stroke="#111827" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="1334.9,520.7 1344.4,517.5 1336.1,511.8" fill="none" stroke="#111827" stroke-width="1.3"/>
+<rect x="1243.2" y="499.3" width="65.8" height="16" rx="3" fill="#FFFFFF"/>
+<text x="1276.1" y="511.3" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">«include»</text>
+<path d="M 1325.0 691.0 L 1265.0 691.0 L 1185.0 535.0 L 1159.4 519.5" fill="none" stroke="#1D4ED8" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="1169.5,520.3 1159.4,519.5 1164.8,528.0" fill="none" stroke="#1D4ED8" stroke-width="1.3"/>
+<rect x="1202.2" y="613.0" width="59.6" height="16" rx="3" fill="#FFFFFF"/>
+<text x="1232.0" y="625.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">«extend»</text>
+<path d="M 1749.0 390.1 L 1570.0 391.3" fill="none" stroke="#111827" stroke-width="1.3"/>
+<path d="M 1749.0 532.0 L 1570.0 532.0" fill="none" stroke="#111827" stroke-width="1.3"/>
+<path d="M 625.1 627.7 L 514.9 629.4" fill="none" stroke="#1D4ED8" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="523.8,624.7 514.9,629.4 524.0,633.7" fill="none" stroke="#1D4ED8" stroke-width="1.3"/>
+<rect x="540.2" y="619.6" width="59.6" height="16" rx="3" fill="#FFFFFF"/>
+<text x="570.0" y="631.6" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">«extend»</text>
+<path d="M 635.0 706.0 L 570.0 706.0 L 469.3 660.2" fill="none" stroke="#1D4ED8" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="479.3,659.8 469.3,660.2 475.6,668.0" fill="none" stroke="#1D4ED8" stroke-width="1.3"/>
+<rect x="519.4" y="687.6" width="59.6" height="16" rx="3" fill="#FFFFFF"/>
+<text x="549.2" y="699.6" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">«extend»</text>
+<path d="M 630.0 794.7 L 520.0 794.3" fill="none" stroke="#1D4ED8" stroke-width="1.3" stroke-dasharray="10,6"/>
+<polyline points="529.0,789.9 520.0,794.3 529.0,798.9" fill="none" stroke="#1D4ED8" stroke-width="1.3"/>
+<rect x="545.2" y="785.5" width="59.6" height="16" rx="3" fill="#FFFFFF"/>
+<text x="575.0" y="797.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">«extend»</text>
 </svg>

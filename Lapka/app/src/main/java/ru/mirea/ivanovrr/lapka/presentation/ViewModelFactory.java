@@ -8,10 +8,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import ru.mirea.ivanovrr.lapka.di.ServiceLocator;
 
-/**
- * Фабрика ViewModel'ей. Берёт готовые use case'ы из ServiceLocator и передаёт их в конструктор,
- * поэтому ViewModel не знает ни про Context, ни про Firebase, Room и SharedPreferences.
- */
+/** Фабрика ViewModel'ей: собирает use case'ы из ServiceLocator без утечки Context во ViewModel. */
 public class ViewModelFactory implements ViewModelProvider.Factory {
 
     private final ServiceLocator serviceLocator;
@@ -25,26 +22,30 @@ public class ViewModelFactory implements ViewModelProvider.Factory {
     @SuppressWarnings("unchecked")
     public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
         ServiceLocator sl = serviceLocator;
+        if (modelClass.isAssignableFrom(SplashViewModel.class)) {
+            return (T) new SplashViewModel(sl.provideGetProfileUseCase());
+        }
         if (modelClass.isAssignableFrom(AuthViewModel.class)) {
             return (T) new AuthViewModel(
                     sl.provideLoginUseCase(),
                     sl.provideRegisterUseCase(),
+                    sl.provideResetPasswordUseCase(),
                     sl.provideGetProfileUseCase());
         }
         if (modelClass.isAssignableFrom(MainViewModel.class)) {
             return (T) new MainViewModel(
                     sl.provideGetProfileUseCase(),
+                    sl.provideUpdateProfileNameUseCase(),
                     sl.provideLogoutUseCase(),
                     sl.provideRecognizeBreedUseCase(),
-                    sl.provideGetBreedInfoUseCase(),
+                    sl.provideGetAllBreedsUseCase(),
                     sl.provideGetBreedArticleUseCase(),
-                    sl.provideGetSheltersByBreedUseCase(),
-                    sl.provideGetShelterDetailsUseCase(),
-                    sl.provideGetPetsByShelterUseCase(),
                     sl.provideSaveEncounterUseCase(),
+                    sl.provideUpdateEncounterDetailsUseCase(),
                     sl.provideGetEncountersUseCase(),
-                    sl.provideAddReviewUseCase(),
-                    sl.provideGetReviewsByShelterUseCase());
+                    sl.provideDeleteEncounterUseCase(),
+                    sl.provideGetBreedCollectionUseCase(),
+                    sl.provideSetBreedStatusUseCase());
         }
         throw new IllegalArgumentException("Неизвестный класс ViewModel: " + modelClass.getName());
     }

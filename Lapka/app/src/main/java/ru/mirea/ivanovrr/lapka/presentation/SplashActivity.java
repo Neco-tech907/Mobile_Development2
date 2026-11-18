@@ -9,15 +9,15 @@ import android.os.Looper;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
 import ru.mirea.ivanovrr.lapka.R;
-import ru.mirea.ivanovrr.lapka.di.ServiceLocator;
-import ru.mirea.ivanovrr.lapka.domain.models.User;
 
-/** Экран 01 «Заставка». Коротко показывает марку и открывает вход или главную. */
+/** Заставка. Проверяет сессию через SplashViewModel и открывает вход или главную. */
 public class SplashActivity extends AppCompatActivity {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private SplashViewModel vm;
     private boolean opened;
 
     private final Runnable openNext = this::openNext;
@@ -25,10 +25,11 @@ public class SplashActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT));
+        EdgeToEdge.enable(this, SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
         setContentView(R.layout.activity_splash);
+        vm = new ViewModelProvider(this, new ViewModelFactory(this)).get(SplashViewModel.class);
         findViewById(R.id.main).setOnClickListener(v -> openNext());
-        handler.postDelayed(openNext, 1600);
+        handler.postDelayed(openNext, 1400);
     }
 
     private void openNext() {
@@ -37,8 +38,7 @@ public class SplashActivity extends AppCompatActivity {
         }
         opened = true;
         handler.removeCallbacks(openNext);
-        User user = ServiceLocator.getInstance(this).provideGetProfileUseCase().execute();
-        Class<?> next = user == null ? AuthActivity.class : MainActivity.class;
+        Class<?> next = vm.isSignedIn() ? MainActivity.class : AuthActivity.class;
         startActivity(new Intent(this, next));
         finish();
     }

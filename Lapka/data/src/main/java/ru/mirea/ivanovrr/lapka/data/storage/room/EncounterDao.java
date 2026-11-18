@@ -15,9 +15,12 @@ public interface EncounterDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insert(EncounterEntity encounter);
 
-    @Query("SELECT * FROM encounters ORDER BY created_at DESC")
-    List<EncounterEntity> getAll();
+    @Query("SELECT * FROM encounters WHERE user_id = :userId ORDER BY created_at DESC")
+    List<EncounterEntity> getByUser(String userId);
 
-    @Query("DELETE FROM encounters WHERE id = :id")
-    int deleteById(String id);
+    @Query("UPDATE encounters SET pet_name = :petName, location = :location, note = :note WHERE id = :id AND user_id = :userId")
+    int updateDetails(String id, String userId, String petName, String location, String note);
+
+    @Query("DELETE FROM encounters WHERE id = :id AND user_id = :userId")
+    int deleteById(String id, String userId);
 }

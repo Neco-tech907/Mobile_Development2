@@ -56,6 +56,7 @@ dependencies {
     implementation(libs.recyclerview)
     // фото приютов и питомцев по URL
     implementation(libs.picasso)
+    implementation(libs.okhttp)
 
     // практика 7: граф навигации и нижнее меню
     implementation(libs.navigation.fragment)

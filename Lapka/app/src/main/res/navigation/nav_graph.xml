@@ -2,7 +2,12 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/recognizeFragment">
+    app:startDestination="@id/breedsFragment">
+
+    <fragment
+        android:id="@+id/breedsFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.BreedsFragment"
+        android:label="@string/nav_breeds" />
 
     <fragment
         android:id="@+id/recognizeFragment"
@@ -30,8 +35,18 @@
         android:label="@string/breed_about" />
 
     <fragment
+        android:id="@+id/compareFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.CompareFragment"
+        android:label="@string/compare_title" />
+
+    <fragment
         android:id="@+id/recognizeFailFragment"
         android:name="ru.mirea.ivanovrr.lapka.presentation.RecognizeFailFragment"
         android:label="@string/recognize_fail_title" />
+
+    <fragment
+        android:id="@+id/encounterDetailsFragment"
+        android:name="ru.mirea.ivanovrr.lapka.presentation.EncounterDetailsFragment"
+        android:label="@string/album_title" />
 
 </navigation>

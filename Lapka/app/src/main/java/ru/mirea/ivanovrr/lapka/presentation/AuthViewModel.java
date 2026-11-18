@@ -9,16 +9,17 @@ import androidx.lifecycle.ViewModel;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import ru.mirea.ivanovrr.lapka.domain.models.ActionResult;
 import ru.mirea.ivanovrr.lapka.domain.models.AuthResult;
 import ru.mirea.ivanovrr.lapka.domain.models.User;
 import ru.mirea.ivanovrr.lapka.domain.usecases.GetProfileUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.LoginUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.RegisterUseCase;
+import ru.mirea.ivanovrr.lapka.domain.usecases.ResetPasswordUseCase;
 
 /**
- * ViewModel экрана входа. Вызывает use case'ы авторизации в фоновом потоке
- * и публикует состояние экрана через LiveData. Про Activity и Context не знает.
- * Режим (вход / регистрация), загрузка и текст ошибки переживают поворот экрана.
+ * ViewModel экрана входа, регистрации и сброса пароля.
+ * Про Activity и Context не знает; состояние переживает поворот экрана.
  */
 public class AuthViewModel extends ViewModel {
 
@@ -26,31 +27,34 @@ public class AuthViewModel extends ViewModel {
 
     private final LoginUseCase loginUseCase;
     private final RegisterUseCase registerUseCase;
+    private final ResetPasswordUseCase resetPasswordUseCase;
     private final GetProfileUseCase getProfileUseCase;
 
-    // Firebase ходит в сеть — отдельный поток, который живёт столько же, сколько ViewModel
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     private final MutableLiveData<Boolean> registerMode = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
     private final MutableLiveData<String> error = new MutableLiveData<>();
-    // Появляется, когда вход или регистрация прошли успешно (или сессия уже была)
+    private final MutableLiveData<String> infoMessage = new MutableLiveData<>();
     private final MutableLiveData<User> signedInUser = new MutableLiveData<>();
 
-    public AuthViewModel(LoginUseCase loginUseCase, RegisterUseCase registerUseCase,
+    public AuthViewModel(LoginUseCase loginUseCase,
+                         RegisterUseCase registerUseCase,
+                         ResetPasswordUseCase resetPasswordUseCase,
                          GetProfileUseCase getProfileUseCase) {
         Log.d(TAG, "AuthViewModel created");
         this.loginUseCase = loginUseCase;
         this.registerUseCase = registerUseCase;
+        this.resetPasswordUseCase = resetPasswordUseCase;
         this.getProfileUseCase = getProfileUseCase;
     }
 
     public LiveData<Boolean> getRegisterMode() { return registerMode; }
     public LiveData<Boolean> getLoading() { return loading; }
     public LiveData<String> getError() { return error; }
+    public LiveData<String> getInfoMessage() { return infoMessage; }
     public LiveData<User> getSignedInUser() { return signedInUser; }
 
-    /** Firebase помнит сессию: если пользователь уже входил, сразу отдаём его. */
     public void checkSession() {
         User user = getProfileUseCase.execute();
         if (user != null) {
@@ -61,6 +65,7 @@ public class AuthViewModel extends ViewModel {
     public void setRegisterMode(boolean enabled) {
         registerMode.setValue(enabled);
         error.setValue(null);
+        infoMessage.setValue(null);
     }
 
     public boolean isRegisterMode() {
@@ -81,12 +86,29 @@ public class AuthViewModel extends ViewModel {
         executor.execute(() -> handleResult(registerUseCase.execute(email, password, name)));
     }
 
+    public void resetPassword(String email) {
+        startLoading();
+        executor.execute(() -> {
+            ActionResult result = resetPasswordUseCase.execute(email);
+            loading.postValue(false);
+            if (result.isSuccess()) {
+                infoMessage.postValue(result.getMessage());
+            } else {
+                error.postValue(result.getMessage());
+            }
+        });
+    }
+
+    public void clearInfoMessage() {
+        infoMessage.setValue(null);
+    }
+
     private void startLoading() {
         error.setValue(null);
+        infoMessage.setValue(null);
         loading.setValue(true);
     }
 
-    /** Вызывается из фонового потока, поэтому postValue, а не setValue. */
     private void handleResult(AuthResult result) {
         loading.postValue(false);
         if (result.isSuccess()) {

@@ -21,6 +21,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import ru.mirea.ivanovrr.lapka.data.recognition.BreedNames;
@@ -29,7 +30,7 @@ import ru.mirea.ivanovrr.lapka.domain.repository.BreedRecognitionRepository;
 
 /**
  * MobileNet v1 224, квантованная модель ImageNet.
- * Берёт лучший класс. Если это собака или кошка — возвращает русское имя, иначе null.
+ * Берёт лучший класс. Если это собака или кошка — возвращает русское имя и до 2 похожих вариантов.
  */
 public class BreedRecognitionRepositoryImpl implements BreedRecognitionRepository {
 
@@ -37,6 +38,7 @@ public class BreedRecognitionRepositoryImpl implements BreedRecognitionRepositor
     private static final String MODEL_ASSET = "mobilenet_v1.tflite";
     private static final String LABELS_ASSET = "labels.txt";
     private static final int IMAGE_SIZE = 224;
+    private static final float ALT_MIN_CONFIDENCE = 0.08f;
 
     private final Context context;
     private Interpreter interpreter;
@@ -70,21 +72,33 @@ public class BreedRecognitionRepositoryImpl implements BreedRecognitionRepositor
                 return null;
             }
             ByteBuffer input = toInput(scaled, inputType);
-            Top top = topClass(input);
-            int index = top.index;
-            if (labels.size() == interpreter.getOutputTensor(0).numElements() - 1) {
-                index = index - 1;
-            }
-            if (index < 0 || index >= labels.size()) {
-                Log.w(TAG, "label index out of range: " + index);
+            float[] scores = runInference(input);
+            int labelShift = labels.size() == scores.length - 1 ? 1 : 0;
+
+            Top[] top = topK(scores, 5);
+            if (top.length == 0) {
                 return null;
             }
-            String label = labels.get(index);
-            Log.i(TAG, "top=" + label + " score=" + top.score);
-            if (!BreedNames.isPet(label)) {
+            String bestLabel = labelAt(top[0].index - labelShift);
+            Log.i(TAG, "top=" + bestLabel + " score=" + top[0].score);
+            if (!BreedNames.isPet(bestLabel)) {
                 return null;
             }
-            return new RecognitionResult(BreedNames.russian(label), top.score);
+            String mainRussian = BreedNames.russian(bestLabel);
+            List<RecognitionResult> alternatives = new ArrayList<>();
+            for (int i = 1; i < top.length && alternatives.size() < 2; i++) {
+                if (top[i].score < ALT_MIN_CONFIDENCE) {
+                    continue;
+                }
+                String altLabel = labelAt(top[i].index - labelShift);
+                if (BreedNames.isPet(altLabel)) {
+                    String altRussian = BreedNames.russian(altLabel);
+                    if (!altRussian.equalsIgnoreCase(mainRussian)) {
+                        alternatives.add(new RecognitionResult(altRussian, top[i].score));
+                    }
+                }
+            }
+            return new RecognitionResult(mainRussian, top[0].score, alternatives);
         } catch (Throwable error) {
             Log.e(TAG, "recognize failed", error);
             return null;
@@ -96,6 +110,13 @@ public class BreedRecognitionRepositoryImpl implements BreedRecognitionRepositor
                 source.recycle();
             }
         }
+    }
+
+    private String labelAt(int index) {
+        if (index < 0 || index >= labels.size()) {
+            return null;
+        }
+        return labels.get(index);
     }
 
     private void ensureReady() throws IOException {
@@ -215,27 +236,22 @@ public class BreedRecognitionRepositoryImpl implements BreedRecognitionRepositor
         return buffer;
     }
 
-    private Top topClass(ByteBuffer input) {
+    private float[] runInference(ByteBuffer input) {
         Tensor tensor = interpreter.getOutputTensor(0);
         int classes = tensor.numElements();
         if (tensor.dataType() != DataType.FLOAT32 && tensor.dataType() != DataType.UINT8) {
             throw new IllegalStateException("unsupported output " + tensor.dataType());
         }
+        float[] scores = new float[classes];
         if (tensor.dataType() == DataType.FLOAT32) {
             ByteBuffer output = ByteBuffer.allocateDirect(classes * 4);
             output.order(ByteOrder.nativeOrder());
             interpreter.run(input, output);
             output.rewind();
-            int best = 0;
-            float bestScore = -1f;
             for (int i = 0; i < classes; i++) {
-                float score = output.getFloat();
-                if (score > bestScore) {
-                    bestScore = score;
-                    best = i;
-                }
+                scores[i] = output.getFloat();
             }
-            return new Top(best, bestScore);
+            return scores;
         }
         ByteBuffer output = ByteBuffer.allocateDirect(classes);
         output.order(ByteOrder.nativeOrder());
@@ -246,16 +262,29 @@ public class BreedRecognitionRepositoryImpl implements BreedRecognitionRepositor
             scale = 1f / 255f;
         }
         int zeroPoint = tensor.quantizationParams().getZeroPoint();
-        int best = 0;
-        float bestScore = -1f;
         for (int i = 0; i < classes; i++) {
-            float score = ((output.get() & 0xFF) - zeroPoint) * scale;
-            if (score > bestScore) {
-                bestScore = score;
-                best = i;
-            }
+            scores[i] = ((output.get() & 0xFF) - zeroPoint) * scale;
         }
-        return new Top(best, bestScore);
+        return scores;
+    }
+
+    private Top[] topK(float[] scores, int k) {
+        int count = Math.min(k, scores.length);
+        Top[] best = new Top[count];
+        Arrays.fill(best, new Top(-1, -1f));
+        for (int i = 0; i < scores.length; i++) {
+            float score = scores[i];
+            if (score <= best[count - 1].score) {
+                continue;
+            }
+            int pos = count - 1;
+            while (pos > 0 && score > best[pos - 1].score) {
+                best[pos] = best[pos - 1];
+                pos--;
+            }
+            best[pos] = new Top(i, score);
+        }
+        return best;
     }
 
     private static final class Top {

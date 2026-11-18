@@ -2,12 +2,12 @@
     <string name="app_name">Lapka</string>
     <string name="app_title">Лапка</string>
 
-    <!-- AuthActivity: тексты из макетов 02 «Вход» и 03 «Регистрация» -->
+    <!-- Авторизация -->
     <string name="back">Назад</string>
     <string name="auth_login_title">И снова привет!</string>
-    <string name="auth_login_subtitle">Войдите, чтобы вести альбом встреч</string>
+    <string name="auth_login_subtitle">Войдите, чтобы вести альбом встреч и собирать породы</string>
     <string name="auth_register_title">Создать аккаунт</string>
-    <string name="auth_register_subtitle">Сохраняйте встречи с распознанными собаками</string>
+    <string name="auth_register_subtitle">Сохраняйте встречи, заметки и статусы пород</string>
     <string name="auth_name_hint">Имя</string>
     <string name="auth_email_hint">Email</string>
     <string name="auth_password_hint">Пароль</string>
@@ -18,42 +18,61 @@
     <string name="auth_create_account">Создать аккаунт</string>
     <string name="auth_guest">Продолжить как гость</string>
     <string name="auth_forgot">Забыли пароль?</string>
+    <string name="auth_reset_title">Сброс пароля</string>
+    <string name="auth_reset_send">Отправить письмо</string>
     <string name="auth_to_login">Уже есть аккаунт? <b>Войти</b></string>
     <string name="auth_welcome">Добро пожаловать, %1$s!</string>
 
-    <!-- MainActivity -->
-    <string name="main_title">Проверка слоёв</string>
-    <string name="main_guest">Режим гостя: альбом и отзывы недоступны</string>
-    <string name="main_user">Вы вошли как %1$s (%2$s)</string>
-    <string name="main_recognize">Распознать породу по фото</string>
-    <string name="main_shelters">Где есть эта порода · Retrofit</string>
-    <string name="main_pets">Питомцы приюта · Retrofit + Picasso</string>
-    <string name="main_shelter_details">Приют + отзывы · MediatorLiveData</string>
-    <string name="main_shelter_hint">Здесь соберутся данные приюта из NetworkApi и отзывы о нём из Room</string>
-    <string name="main_save_encounter">Сохранить встречу в альбом · Room</string>
-    <string name="main_album">Показать альбом встреч · Room</string>
-    <string name="main_add_review">Оставить отзыв о приюте · Room</string>
-    <string name="main_reviews">Отзывы о приюте · Room</string>
-    <string name="main_profile">Профиль · SharedPreferences</string>
-    <string name="main_logout">Выйти из аккаунта</string>
-    <string name="main_login">Войти или зарегистрироваться</string>
-    <string name="main_log_hint">Нажми кнопку — результат появится здесь</string>
-
-    <string name="nav_shelters">Приюты</string>
-    <string name="nav_shelters_hint">Нижнее меню переключает разделы. Нажатие на приют открывает карточку.</string>
-    <string name="nav_pets">Питомцы</string>
-    <string name="nav_profile">Профиль</string>
-    <string name="nav_lab">Проверка слоёв</string>
+    <!-- Навигация -->
+    <string name="nav_breeds">Породы</string>
     <string name="nav_recognize">Распознать</string>
     <string name="nav_album">Альбом</string>
+    <string name="nav_profile">Профиль</string>
 
+    <!-- Заставка -->
     <string name="splash_title">Лапка</string>
     <string name="splash_line">Узнайте породу по одному фото</string>
-    <string name="splash_sub">и найдите такого же питомца рядом</string>
+    <string name="splash_sub">изучайте 600+ пород и собирайте коллекцию встреч</string>
 
-    <string name="recognize_hint">Наведите камеру на питомца</string>
+    <!-- Справочник пород -->
+    <string name="breeds_title">Породы</string>
+    <string name="breeds_compare">Сравнить</string>
+    <string name="breeds_compare_cancel">Отмена (%1$d/2)</string>
+    <string name="breeds_compare_hint">Выберите 2 породы для сравнения (%1$d/2)</string>
+    <string name="breeds_search_hint">Поиск породы (рус/eng) или характера…</string>
+    <string name="breeds_filter_all">Все</string>
+    <string name="breeds_filter_dogs">Собаки</string>
+    <string name="breeds_filter_cats">Кошки</string>
+    <string name="breeds_filter_collection">Коллекция</string>
+    <string name="breeds_quick_small">До 10 кг</string>
+    <string name="breeds_quick_long">15+ лет</string>
+    <string name="breeds_found_count">Найдено: %1$d</string>
+    <string name="breeds_retry">Повторить</string>
+    <string name="breeds_show_all">Сбросить фильтры</string>
+    <string name="breeds_empty_search">По этим фильтрам породы не найдены</string>
+    <string name="breeds_collection_empty">В коллекции пока пусто. Отметьте породу или сохраните встречу</string>
+    <string name="breeds_collection_guest">Войдите в аккаунт, чтобы вести личную коллекцию пород</string>
+    <string name="badge_status_want">♥ Хочу</string>
+    <string name="badge_status_pet">🐾 Мой</string>
+
+    <!-- Сравнение -->
+    <string name="compare_title">Сравнение пород</string>
+    <string name="compare_back_catalog">Вернуться в каталог</string>
+    <string name="compare_row_species">Вид</string>
+    <string name="compare_row_weight">Вес</string>
+    <string name="compare_row_height">Рост</string>
+    <string name="compare_row_life">Срок жизни</string>
+    <string name="compare_row_group">Группа</string>
+    <string name="compare_row_origin">Страна</string>
+    <string name="compare_row_temperament">Характер</string>
+    <string name="compare_row_met">Встречал</string>
+
+    <!-- Распознавание -->
+    <string name="recognize_hint">Сделайте фото или выберите снимок питомца</string>
     <string name="recognize_take">Сделать фото</string>
     <string name="recognize_gallery">Выбрать из галереи</string>
+    <string name="recognize_camera_unavailable">Не удалось открыть камеру — выберите фото из галереи</string>
+    <string name="recognize_permission_denied">Разрешите доступ к камере или выберите фото из галереи</string>
     <string name="recognize_title">Распознавание</string>
     <string name="recognize_progress">Определяем породу…</string>
     <string name="recognize_progress_hint">Обычно это занимает пару секунд</string>
@@ -63,66 +82,109 @@
     <string name="recognize_fail_dark">Избегайте тёмных кадров</string>
     <string name="recognize_retry">Попробовать ещё раз</string>
 
+    <!-- Карточка породы -->
     <string name="breed_confidence">уверенность</string>
     <string name="breed_about">О породе</string>
-    <string name="breed_loading">Загружаем описание из Википедии…</string>
-    <string name="breed_wiki_missing">В Википедии нет отдельной статьи об этой породе.</string>
-    <string name="breed_wiki_offline">Нет подключения. Описание из Википедии не загрузилось.</string>
-    <string name="breed_character">Характер</string>
-    <string name="breed_care">Уход</string>
-    <string name="breed_where">Где взять такую</string>
+    <string name="breed_about_wiki">О породе</string>
+    <string name="breed_about_api">О породе</string>
+    <string name="breed_metric_weight">Вес</string>
+    <string name="breed_metric_height">Рост</string>
+    <string name="breed_metric_life">Срок жизни</string>
+    <string name="breed_loading">Загружаем описание породы…</string>
+    <string name="breed_wiki_missing">Подробное описание этой породы пока недоступно.</string>
+    <string name="breed_wiki_offline">Нет подключения к интернету — описание не загрузилось.</string>
+    <string name="breed_character">Характер и особенности</string>
+    <string name="breed_alternatives">Похожие варианты модели</string>
+    <string name="breed_collection_title">Моя коллекция</string>
+    <string name="breed_status_want">♡ Хочу завести</string>
+    <string name="breed_status_want_active">♥ Хочу завести</string>
+    <string name="breed_status_pet">🐾 Мой питомец</string>
+    <string name="breed_status_pet_active">🐾 Мой питомец ✓</string>
+    <string name="breed_status_want_toast">Добавлено в «Хочу завести»</string>
+    <string name="breed_status_pet_toast">Отмечено как «Мой питомец»</string>
+    <string name="breed_status_cleared_toast">Статус снят</string>
+    <string name="breed_guest_collection">Войдите в аккаунт, чтобы добавлять породы в коллекцию</string>
+    <string name="breed_compare_action">Сравнить с другой породой</string>
+    <string name="breed_compare_pick_second">Выберите вторую породу в списке</string>
     <string name="breed_save">Сохранить в альбом</string>
-    <string name="breed_spitz_character">Живой, привязчивый, звонкий</string>
-    <string name="breed_spitz_care">Вычёсывайте 2–3 раза в неделю и уделяйте много внимания: шпиц плохо переносит одиночество.</string>
-    <string name="breed_other_character">Порода определена по фото</string>
-    <string name="breed_other_care">Этой породы нет в каталоге приютов. Можно посмотреть места, где ищут дом другие животные.</string>
+    <string name="breed_saved">Сохранено в альбом</string>
+    <string name="breed_saved_toast">Встреча сохранена в альбом</string>
+    <string name="breed_save_dialog_title">Сохранить встречу</string>
+    <string name="breed_save_confirm">Сохранить</string>
     <string name="breed_guest_save">Войдите, чтобы сохранять встречи</string>
 
-    <string name="shelters_title">Приюты и магазины</string>
-    <string name="shelter_call">Позвонить</string>
-    <string name="shelter_route">Маршрут</string>
-    <string name="shelter_pets">Питомцы</string>
-    <string name="shelter_all">Все %1$d</string>
-    <string name="shelter_reviews">Отзывы</string>
-    <string name="shelter_review">Оставить отзыв</string>
-    <string name="shelter_daily">· ежедневно</string>
-    <string name="shelter_review_hint">Ваш отзыв</string>
-    <string name="shelter_review_send">Отправить</string>
-    <string name="shelter_review_guest">Отзыв может оставить только авторизованный пользователь</string>
-
-    <string name="pet_contact">Связаться с приютом</string>
-    <string name="pet_shelter">Приют «%1$s»</string>
-
+    <!-- Альбом и детали встречи -->
     <string name="album_title">Мой альбом</string>
-    <string name="album_sort">Сначала новые</string>
-    <string name="album_empty">Здесь появятся животные, которых вы распознали</string>
+    <string name="album_sort_newest">Сначала новые</string>
+    <string name="album_sort_oldest">Сначала старые</string>
+    <string name="album_sort_name">По породе А–Я</string>
+    <string name="album_sort_title">Сортировка альбома</string>
+    <string name="album_empty">Здесь появятся животные, которых вы распознали и сохранили</string>
+    <string name="album_empty_guest">Альбом встреч доступен после входа в аккаунт</string>
     <string name="album_recognize">Распознать породу</string>
+    <string name="album_login">Войти в аккаунт</string>
 
+    <string name="encounter_dialog_subtitle">Все поля необязательные — их можно заполнить позже в Альбоме</string>
+    <string name="encounter_details_title">О встрече</string>
+    <string name="encounter_pet_name_label">Кличка</string>
+    <string name="encounter_pet_name_hint">Например: Барни</string>
+    <string name="encounter_location_label">Где встретили</string>
+    <string name="encounter_location_hint">Например: Парк у дома</string>
+    <string name="encounter_impression_label">Впечатление</string>
+    <string name="encounter_impression_hint">Чем запомнилась встреча…</string>
+    <string name="encounter_save_changes">Сохранить</string>
+    <string name="encounter_details_saved">Запись обновлена</string>
+    <string name="encounter_open_breed">Открыть карточку породы</string>
+    <string name="encounter_delete">Удалить из альбома</string>
+    <string name="encounter_delete_title">Удалить встречу?</string>
+    <string name="encounter_delete_message">Запись и фото встречи будут удалены из альбома.</string>
+    <string name="encounter_delete_confirm">Удалить</string>
+    <string name="encounter_deleted_toast">Встреча удалена</string>
+
+    <!-- Профиль и настройки -->
     <string name="profile_title">Профиль</string>
-    <string name="profile_guest_title">Войдите, чтобы сохранять встречи</string>
-    <string name="profile_guest_hint">Альбом встреч доступен после входа</string>
+    <string name="profile_guest_title">Войдите, чтобы собирать коллекцию</string>
+    <string name="profile_guest_hint">Альбом встреч, списки «Хочу завести» и «Мои питомцы» доступны после входа</string>
     <string name="profile_no_account">Нет аккаунта?</string>
     <string name="profile_create">Создать</string>
-    <string name="profile_reviews">Мои отзывы</string>
+    <string name="profile_want">Хочу завести</string>
+    <string name="profile_pets">Мои питомцы</string>
     <string name="profile_settings">Настройки</string>
     <string name="profile_logout">Выйти</string>
+    <string name="profile_stats">%1$s · %2$s</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_rename">Изменить имя</string>
+    <string name="settings_rename_title">Новое имя</string>
+    <string name="settings_rename_done">Имя обновлено</string>
+    <string name="settings_clear_cache">Очистить временный кеш фото</string>
+    <string name="settings_cache_cleared">Временные файлы очищены (%1$d)</string>
+    <string name="settings_about">О приложении</string>
+    <string name="settings_about_text">Lapka v2.0\nКаталог и определитель пород собак и кошек\nAPI: TheDogAPI, TheCatAPI, Википедия\nML: MobileNet v1 (TensorFlow Lite, 123 породы)\nАвторизация: Firebase · БД: Room</string>
 
     <string name="cd_back">Назад</string>
     <string name="cd_photo">Фото</string>
-    <string name="nav_guest_name">Гость</string>
-    <string name="nav_guest_hint">Войдите, чтобы открыть профиль с именем и почтой</string>
-    <string name="nav_shelter_photo">Фото приюта</string>
+    <string name="cd_clear">Очистить</string>
+    <string name="cd_favorite">Коллекция</string>
+    <string name="dialog_cancel">Отмена</string>
+    <string name="dialog_ok">Понятно</string>
 
-    <plurals name="places_nearby">
-        <item quantity="one">%d место рядом</item>
-        <item quantity="few">%d места рядом</item>
-        <item quantity="many">%d мест рядом</item>
-        <item quantity="other">%d мест рядом</item>
-    </plurals>
     <plurals name="encounters_count">
         <item quantity="one">%d встреча</item>
         <item quantity="few">%d встречи</item>
         <item quantity="many">%d встреч</item>
         <item quantity="other">%d встреч</item>
+    </plurals>
+    <plurals name="breeds_opened_count">
+        <item quantity="one">%d порода</item>
+        <item quantity="few">%d породы</item>
+        <item quantity="many">%d пород</item>
+        <item quantity="other">%d пород</item>
+    </plurals>
+    <plurals name="breed_met_times">
+        <item quantity="one">✓ Встречена %d раз</item>
+        <item quantity="few">✓ Встречена %d раза</item>
+        <item quantity="many">✓ Встречена %d раз</item>
+        <item quantity="other">✓ Встречена %d раз</item>
     </plurals>
 </resources>

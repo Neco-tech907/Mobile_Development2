@@ -7,476 +7,686 @@ import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
-import java.util.LinkedHashMap;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.function.Supplier;
+import java.util.concurrent.atomic.AtomicInteger;
 
+import ru.mirea.ivanovrr.lapka.domain.models.AuthResult;
 import ru.mirea.ivanovrr.lapka.domain.models.Breed;
 import ru.mirea.ivanovrr.lapka.domain.models.BreedArticle;
+import ru.mirea.ivanovrr.lapka.domain.models.BreedCollectionEntry;
 import ru.mirea.ivanovrr.lapka.domain.models.DataException;
 import ru.mirea.ivanovrr.lapka.domain.models.Encounter;
-import ru.mirea.ivanovrr.lapka.domain.models.Pet;
 import ru.mirea.ivanovrr.lapka.domain.models.RecognitionResult;
-import ru.mirea.ivanovrr.lapka.domain.models.Review;
-import ru.mirea.ivanovrr.lapka.domain.models.Shelter;
 import ru.mirea.ivanovrr.lapka.domain.models.User;
-import ru.mirea.ivanovrr.lapka.domain.usecases.AddReviewUseCase;
+import ru.mirea.ivanovrr.lapka.domain.usecases.DeleteEncounterUseCase;
+import ru.mirea.ivanovrr.lapka.domain.usecases.GetAllBreedsUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.GetBreedArticleUseCase;
-import ru.mirea.ivanovrr.lapka.domain.usecases.GetBreedInfoUseCase;
+import ru.mirea.ivanovrr.lapka.domain.usecases.GetBreedCollectionUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.GetEncountersUseCase;
-import ru.mirea.ivanovrr.lapka.domain.usecases.GetPetsByShelterUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.GetProfileUseCase;
-import ru.mirea.ivanovrr.lapka.domain.usecases.GetReviewsByShelterUseCase;
-import ru.mirea.ivanovrr.lapka.domain.usecases.GetShelterDetailsUseCase;
-import ru.mirea.ivanovrr.lapka.domain.usecases.GetSheltersByBreedUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.LogoutUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.RecognizeBreedUseCase;
 import ru.mirea.ivanovrr.lapka.domain.usecases.SaveEncounterUseCase;
+import ru.mirea.ivanovrr.lapka.domain.usecases.SetBreedStatusUseCase;
+import ru.mirea.ivanovrr.lapka.domain.usecases.UpdateEncounterDetailsUseCase;
+import ru.mirea.ivanovrr.lapka.domain.usecases.UpdateProfileNameUseCase;
 
 /**
- * ViewModel главного экрана. Вся работа с use case'ами перенесена сюда из MainActivity.
- * Состояние экрана лежит в LiveData и переживает поворот:
- * log — результат последней кнопки, currentUser — кто вошёл,
- * shelterDetails — MediatorLiveData, собранная из сети (приют) и Room (отзывы).
+ * Общая ViewModel приложения.
+ * Объединяет через MediatorLiveData живые данные из TheDogAPI/TheCatAPI + Википедии (Retrofit)
+ * с локальной базой Room (альбом встреч и статусы пород).
  */
 public class MainViewModel extends ViewModel {
 
     private static final String TAG = MainViewModel.class.getSimpleName();
-    static final String DEMO_SHELTER_ID = "s1";
-    private static final String DEMO_SHELTER_NAME = "Приют «Верный друг»";
+
+    public static final String CATEGORY_ALL = "all";
+    public static final String CATEGORY_DOG = "dog";
+    public static final String CATEGORY_CAT = "cat";
+    public static final String CATEGORY_COLLECTION = "collection";
+    public static final String CATEGORY_WANT = "want";
+    public static final String CATEGORY_PET = "pet";
+
+    public static final String QUICK_NONE = "";
+    public static final String QUICK_SMALL = "small";
+    public static final String QUICK_LONGLIFE = "longlife";
+
+    public static final String SORT_NEWEST = "newest";
+    public static final String SORT_OLDEST = "oldest";
+    public static final String SORT_NAME = "name";
 
     private final GetProfileUseCase getProfileUseCase;
+    private final UpdateProfileNameUseCase updateProfileNameUseCase;
     private final LogoutUseCase logoutUseCase;
     private final RecognizeBreedUseCase recognizeBreedUseCase;
-    private final GetBreedInfoUseCase getBreedInfoUseCase;
+    private final GetAllBreedsUseCase getAllBreedsUseCase;
     private final GetBreedArticleUseCase getBreedArticleUseCase;
-    private final GetSheltersByBreedUseCase getSheltersByBreedUseCase;
-    private final GetShelterDetailsUseCase getShelterDetailsUseCase;
-    private final GetPetsByShelterUseCase getPetsByShelterUseCase;
     private final SaveEncounterUseCase saveEncounterUseCase;
+    private final UpdateEncounterDetailsUseCase updateEncounterDetailsUseCase;
     private final GetEncountersUseCase getEncountersUseCase;
-    private final AddReviewUseCase addReviewUseCase;
-    private final GetReviewsByShelterUseCase getReviewsByShelterUseCase;
+    private final DeleteEncounterUseCase deleteEncounterUseCase;
+    private final GetBreedCollectionUseCase getBreedCollectionUseCase;
+    private final SetBreedStatusUseCase setBreedStatusUseCase;
 
-    // Два потока: сеть и Room могут загружаться одновременно
-    private final ExecutorService executor = Executors.newFixedThreadPool(2);
-    private final SimpleDateFormat dateFormat =
-            new SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault());
+    private final ExecutorService executor = Executors.newFixedThreadPool(3);
+    private final AtomicInteger articleRequestSeq = new AtomicInteger(0);
+    private final AtomicInteger recognitionRequestSeq = new AtomicInteger(0);
 
-    private final MutableLiveData<String> log = new MutableLiveData<>();
+    // --- Пользователь ---
     private final MutableLiveData<User> currentUser = new MutableLiveData<>();
     private final MutableLiveData<Boolean> loggedOut = new MutableLiveData<>(false);
-    // Список приютов для RecyclerView — заглушка NetworkApi, отданная экрану через LiveData
-    private final MutableLiveData<List<Shelter>> shelters = new MutableLiveData<>();
-    private final MutableLiveData<List<Pet>> pets = new MutableLiveData<>();
 
-    // --- MediatorLiveData: два источника, один результат ---
-    private final MutableLiveData<Shelter> shelterFromNetwork = new MutableLiveData<>();
-    private final MutableLiveData<List<Review>> reviewsFromDb = new MutableLiveData<>();
-    private final MediatorLiveData<String> shelterDetails = new MediatorLiveData<>();
+    // --- Источники: сеть (TheDogAPI + TheCatAPI) и БД (Room) ---
+    private final MutableLiveData<List<Breed>> breedsFromNetwork = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> catalogLoading = new MutableLiveData<>(false);
+    private final MutableLiveData<String> catalogError = new MutableLiveData<>();
+    private final MutableLiveData<String> catalogCategory = new MutableLiveData<>(CATEGORY_ALL);
+    private final MutableLiveData<String> catalogQuickFilter = new MutableLiveData<>(QUICK_NONE);
+    private final MutableLiveData<String> catalogQuery = new MutableLiveData<>("");
 
-    private volatile String lastBreed = "Шпиц";
+    private final MutableLiveData<List<BreedCollectionEntry>> collectionFromDb =
+            new MutableLiveData<>(Collections.emptyList());
+    private final MutableLiveData<List<Encounter>> encountersFromDb =
+            new MutableLiveData<>(Collections.emptyList());
+
+    // --- Сравнение 2 пород ---
+    private final MutableLiveData<Boolean> compareMode = new MutableLiveData<>(false);
+    private final MutableLiveData<List<Breed>> compareSelected =
+            new MutableLiveData<>(Collections.emptyList());
+    private Breed compareFirst;
+    private Breed compareSecond;
+
+    // --- MediatorLiveData №1: каталог пород (API + Room + фильтры + режим сравнения) ---
+    private final MediatorLiveData<List<BreedCatalogItem>> catalogItems = new MediatorLiveData<>();
+
+    // --- Распознавание TFLite и карточка породы ---
     private volatile String photoPath = "";
-    private volatile boolean encounterSaved;
-    private final MutableLiveData<RecognitionResult> recognition = new MutableLiveData<>();
-    private final MutableLiveData<Breed> breedInfo = new MutableLiveData<>();
-    private final MutableLiveData<BreedArticle> breedArticle = new MutableLiveData<>();
-    private final MutableLiveData<String> breedArticleStatus = new MutableLiveData<>();
+    private final MutableLiveData<RecognitionResult> recognitionResult = new MutableLiveData<>();
     private final MutableLiveData<Boolean> recognitionFailed = new MutableLiveData<>(false);
-    private final MutableLiveData<List<Encounter>> encounters = new MutableLiveData<>();
-    private final MutableLiveData<Integer> myReviewCount = new MutableLiveData<>(0);
-    private final MutableLiveData<String> screenMessage = new MutableLiveData<>();
+    private final MutableLiveData<String> selectedBreedName = new MutableLiveData<>();
+    private final MutableLiveData<Float> activeConfidence = new MutableLiveData<>(-1f);
+    private final MutableLiveData<List<RecognitionResult>> activeAlternatives =
+            new MutableLiveData<>(Collections.emptyList());
+    private final MutableLiveData<Boolean> fromRecognition = new MutableLiveData<>(false);
+    private final MutableLiveData<Boolean> encounterSaved = new MutableLiveData<>(false);
+    private final MutableLiveData<BreedArticle> breedArticle = new MutableLiveData<>();
+    private final MutableLiveData<String> breedArticleStatus = new MutableLiveData<>("loading");
+
+    // --- MediatorLiveData №2: карточка породы (API + Википедия + Room) ---
+    private final MediatorLiveData<BreedDetailState> breedDetailState = new MediatorLiveData<>();
+
+    // --- MediatorLiveData №3: отсортированный альбом ---
+    private final MutableLiveData<String> albumSort = new MutableLiveData<>(SORT_NEWEST);
+    private final MediatorLiveData<List<Encounter>> sortedEncounters = new MediatorLiveData<>();
+
+    private final MutableLiveData<String> uiEvent = new MutableLiveData<>();
 
     public MainViewModel(GetProfileUseCase getProfileUseCase,
+                         UpdateProfileNameUseCase updateProfileNameUseCase,
                          LogoutUseCase logoutUseCase,
                          RecognizeBreedUseCase recognizeBreedUseCase,
-                         GetBreedInfoUseCase getBreedInfoUseCase,
+                         GetAllBreedsUseCase getAllBreedsUseCase,
                          GetBreedArticleUseCase getBreedArticleUseCase,
-                         GetSheltersByBreedUseCase getSheltersByBreedUseCase,
-                         GetShelterDetailsUseCase getShelterDetailsUseCase,
-                         GetPetsByShelterUseCase getPetsByShelterUseCase,
                          SaveEncounterUseCase saveEncounterUseCase,
+                         UpdateEncounterDetailsUseCase updateEncounterDetailsUseCase,
                          GetEncountersUseCase getEncountersUseCase,
-                         AddReviewUseCase addReviewUseCase,
-                         GetReviewsByShelterUseCase getReviewsByShelterUseCase) {
+                         DeleteEncounterUseCase deleteEncounterUseCase,
+                         GetBreedCollectionUseCase getBreedCollectionUseCase,
+                         SetBreedStatusUseCase setBreedStatusUseCase) {
         Log.d(TAG, "MainViewModel created");
         this.getProfileUseCase = getProfileUseCase;
+        this.updateProfileNameUseCase = updateProfileNameUseCase;
         this.logoutUseCase = logoutUseCase;
         this.recognizeBreedUseCase = recognizeBreedUseCase;
-        this.getBreedInfoUseCase = getBreedInfoUseCase;
+        this.getAllBreedsUseCase = getAllBreedsUseCase;
         this.getBreedArticleUseCase = getBreedArticleUseCase;
-        this.getSheltersByBreedUseCase = getSheltersByBreedUseCase;
-        this.getShelterDetailsUseCase = getShelterDetailsUseCase;
-        this.getPetsByShelterUseCase = getPetsByShelterUseCase;
         this.saveEncounterUseCase = saveEncounterUseCase;
+        this.updateEncounterDetailsUseCase = updateEncounterDetailsUseCase;
         this.getEncountersUseCase = getEncountersUseCase;
-        this.addReviewUseCase = addReviewUseCase;
-        this.getReviewsByShelterUseCase = getReviewsByShelterUseCase;
+        this.deleteEncounterUseCase = deleteEncounterUseCase;
+        this.getBreedCollectionUseCase = getBreedCollectionUseCase;
+        this.setBreedStatusUseCase = setBreedStatusUseCase;
 
-        // Mediator слушает оба источника и пересобирает карточку, когда меняется любой из них
-        shelterDetails.addSource(shelterFromNetwork, shelter -> combineShelterDetails());
-        shelterDetails.addSource(reviewsFromDb, reviews -> combineShelterDetails());
+        // MediatorLiveData #1
+        catalogItems.addSource(breedsFromNetwork, v -> combineCatalog());
+        catalogItems.addSource(collectionFromDb, v -> combineCatalog());
+        catalogItems.addSource(encountersFromDb, v -> combineCatalog());
+        catalogItems.addSource(catalogCategory, v -> combineCatalog());
+        catalogItems.addSource(catalogQuickFilter, v -> combineCatalog());
+        catalogItems.addSource(catalogQuery, v -> combineCatalog());
+        catalogItems.addSource(compareSelected, v -> combineCatalog());
+
+        // MediatorLiveData #2
+        breedDetailState.addSource(selectedBreedName, v -> combineBreedDetail());
+        breedDetailState.addSource(breedsFromNetwork, v -> combineBreedDetail());
+        breedDetailState.addSource(breedArticle, v -> combineBreedDetail());
+        breedDetailState.addSource(breedArticleStatus, v -> combineBreedDetail());
+        breedDetailState.addSource(activeConfidence, v -> combineBreedDetail());
+        breedDetailState.addSource(activeAlternatives, v -> combineBreedDetail());
+        breedDetailState.addSource(fromRecognition, v -> combineBreedDetail());
+        breedDetailState.addSource(encounterSaved, v -> combineBreedDetail());
+        breedDetailState.addSource(collectionFromDb, v -> combineBreedDetail());
+        breedDetailState.addSource(encountersFromDb, v -> combineBreedDetail());
+
+        // MediatorLiveData #3
+        sortedEncounters.addSource(encountersFromDb, v -> combineEncounters());
+        sortedEncounters.addSource(albumSort, v -> combineEncounters());
 
         currentUser.setValue(getProfileUseCase.execute());
+        refreshLocalData();
+        loadBreedsCatalog(false);
     }
 
-    public LiveData<String> getLog() { return log; }
+    // ---------- Getters ----------
+
     public LiveData<User> getCurrentUser() { return currentUser; }
     public LiveData<Boolean> getLoggedOut() { return loggedOut; }
-    public LiveData<String> getShelterDetails() { return shelterDetails; }
-    public LiveData<List<Shelter>> getShelters() { return shelters; }
-    public LiveData<List<Pet>> getPets() { return pets; }
-    public LiveData<RecognitionResult> getRecognition() { return recognition; }
-    public LiveData<Breed> getBreedInfo() { return breedInfo; }
-    public LiveData<BreedArticle> getBreedArticle() { return breedArticle; }
-    public LiveData<String> getBreedArticleStatus() { return breedArticleStatus; }
+
+    public LiveData<List<Breed>> getAllNetworkBreeds() { return breedsFromNetwork; }
+    public LiveData<List<BreedCatalogItem>> getCatalogItems() { return catalogItems; }
+    public LiveData<Boolean> getCatalogLoading() { return catalogLoading; }
+    public LiveData<String> getCatalogError() { return catalogError; }
+    public LiveData<String> getCatalogCategory() { return catalogCategory; }
+    public LiveData<String> getCatalogQuickFilter() { return catalogQuickFilter; }
+
+    public LiveData<Boolean> getCompareMode() { return compareMode; }
+    public LiveData<List<Breed>> getCompareSelected() { return compareSelected; }
+    public Breed getCompareFirst() { return compareFirst; }
+    public Breed getCompareSecond() { return compareSecond; }
+
+    public LiveData<RecognitionResult> getRecognitionResult() { return recognitionResult; }
     public LiveData<Boolean> getRecognitionFailed() { return recognitionFailed; }
-    public LiveData<List<Encounter>> getEncounters() { return encounters; }
-    public LiveData<List<Review>> getReviews() { return reviewsFromDb; }
-    public LiveData<Shelter> getSelectedShelter() { return shelterFromNetwork; }
-    public LiveData<Integer> getMyReviewCount() { return myReviewCount; }
-    public LiveData<String> getScreenMessage() { return screenMessage; }
-    public String getLastBreed() { return lastBreed; }
+    public LiveData<BreedDetailState> getBreedDetailState() { return breedDetailState; }
 
-    /** Абсолютный путь к снимку, который только что сохранил экран камеры. */
-    public void setPhotoPath(String path) {
-        photoPath = path == null ? "" : path;
-    }
+    public LiveData<List<Encounter>> getSortedEncounters() { return sortedEncounters; }
+    public LiveData<String> getAlbumSort() { return albumSort; }
+    public LiveData<List<BreedCollectionEntry>> getCollection() { return collectionFromDb; }
+    public LiveData<String> getUiEvent() { return uiEvent; }
 
-    // ---------- каталог: NetworkApi ----------
+    public String getPhotoPath() { return photoPath; }
+    public void setPhotoPath(String path) { photoPath = path == null ? "" : path; }
+    public void consumeUiEvent() { uiEvent.setValue(null); }
 
-    public void recognize() {
-        runInBackground(() -> {
-            RecognitionResult result = recognizeBreedUseCase.execute(photoPath);
-            if (result == null) {
-                return "Не удалось распознать породу";
-            }
-            lastBreed = result.getBreedName();
-            Breed breed = getBreedInfoUseCase.execute(lastBreed);
-            String info = breed == null ? "" : "\n" + breed.getSpecies() + " · "
-                    + breed.getTemperament() + "\n" + breed.getDescription();
-            return String.format(Locale.getDefault(), "Порода: %s (%.0f%%)%s",
-                    result.getBreedName(), result.getConfidence() * 100, info);
-        });
-    }
+    // ---------- Справочник пород (TheDogAPI + TheCatAPI + Room MediatorLiveData) ----------
 
-    /** Загружает приюты с породой lastBreed и отдаёт их списку через LiveData. */
-    public void loadShelters() {
-        runInBackground(() -> {
-            List<Shelter> found = getSheltersByBreedUseCase.execute(lastBreed);
-            shelters.postValue(found);
-            return found.isEmpty()
-                    ? "Ничего не найдено"
-                    : "Где есть порода " + lastBreed + ": " + found.size() + " мест — список ниже";
-        });
-    }
-
-    /** Загружает питомцев приюта из сети и отдаёт их списку с фото через LiveData. */
-    public void loadPets() {
-        runInBackground(() -> {
-            List<Pet> found = getPetsByShelterUseCase.execute(DEMO_SHELTER_ID);
-            pets.postValue(found);
-            return "Питомцы " + DEMO_SHELTER_NAME + ": " + found.size() + " — список ниже";
-        });
-    }
-
-    // ---------- альбом и отзывы: Room ----------
-
-    public void saveEncounter() {
-        runInBackground(() -> {
-            long now = System.currentTimeMillis();
-            Encounter encounter = new Encounter(UUID.randomUUID().toString(), lastBreed,
-                    photoPath, now, "встретил во дворе");
-            if (!saveEncounterUseCase.execute(encounter)) {
-                return "Гость не может сохранять встречи — сначала войдите";
-            }
-            return "Встреча сохранена в Room. Всего в альбоме: "
-                    + getEncountersUseCase.execute().size();
-        });
-    }
-
-    public void loadAlbum() {
-        runInBackground(() -> {
-            List<Encounter> encounters = getEncountersUseCase.execute();
-            if (encounters.isEmpty()) {
-                return "Альбом пуст (у гостя альбома нет)";
-            }
-            StringBuilder sb = new StringBuilder("Альбом встреч (" + encounters.size() + "):");
-            for (Encounter e : encounters) {
-                sb.append("\n• ").append(e.getBreedName())
-                        .append(" — ").append(dateFormat.format(new Date(e.getDateMillis())))
-                        .append(", ").append(e.getNote());
-            }
-            return sb.toString();
-        });
-    }
-
-    public void addReview() {
-        runInBackground(() -> {
-            User user = getProfileUseCase.execute();
-            String author = user == null ? "Гость" : user.getName();
-            Review review = new Review(UUID.randomUUID().toString(), DEMO_SHELTER_ID, author, 5,
-                    "Отзывчивые волонтёры, животные ухоженные", System.currentTimeMillis());
-            if (!addReviewUseCase.execute(review)) {
-                return "Отзыв может оставить только авторизованный пользователь";
-            }
-            // Room изменился — обновляем источник, и MediatorLiveData сама пересоберёт карточку
-            reviewsFromDb.postValue(getReviewsByShelterUseCase.execute(DEMO_SHELTER_ID));
-            return "Отзыв о «Верном друге» сохранён в Room";
-        });
-    }
-
-    public void loadReviews() {
-        runInBackground(() -> {
-            List<Review> reviews = getReviewsByShelterUseCase.execute(DEMO_SHELTER_ID);
-            if (reviews.isEmpty()) {
-                return "Отзывов пока нет";
-            }
-            StringBuilder sb = new StringBuilder("Отзывы: " + DEMO_SHELTER_NAME);
-            for (Review r : reviews) {
-                sb.append("\n• ").append(r.getAuthor())
-                        .append(" — ").append(r.getRating()).append("/5: ")
-                        .append(r.getText());
-            }
-            return sb.toString();
-        });
-    }
-
-    // ---------- MediatorLiveData: приют из сети + отзывы из Room ----------
-
-    /**
-     * Запускает обе загрузки одновременно. Отзывы из Room приходят почти сразу,
-     * приют из NetworkApi — через ~400 мс, и карточка обновляется на каждый ответ.
-     */
-    public void loadShelterDetails() {
-        shelterFromNetwork.setValue(null);
-        reviewsFromDb.setValue(null);
+    public void loadBreedsCatalog(boolean force) {
+        if (!force && breedsFromNetwork.getValue() != null && !breedsFromNetwork.getValue().isEmpty()) {
+            return;
+        }
+        catalogLoading.setValue(true);
+        catalogError.setValue(null);
         executor.execute(() -> {
             try {
-                shelterFromNetwork.postValue(getShelterDetailsUseCase.execute(DEMO_SHELTER_ID));
+                List<Breed> loaded = getAllBreedsUseCase.execute();
+                breedsFromNetwork.postValue(loaded);
+                catalogLoading.postValue(false);
+                catalogError.postValue(null);
             } catch (DataException e) {
-                // сеть недоступна — карточка покажет ошибку вместо приюта
-                shelterDetails.postValue("Ошибка сети: " + e.getMessage());
+                catalogLoading.postValue(false);
+                catalogError.postValue(e.getMessage());
             }
         });
-        executor.execute(() ->
-                reviewsFromDb.postValue(getReviewsByShelterUseCase.execute(DEMO_SHELTER_ID)));
     }
 
-    private void combineShelterDetails() {
-        Shelter shelter = shelterFromNetwork.getValue();
-        List<Review> reviews = reviewsFromDb.getValue();
+    public void setCatalogCategory(String category) {
+        catalogCategory.setValue(category == null ? CATEGORY_ALL : category);
+    }
 
-        StringBuilder sb = new StringBuilder();
-        if (shelter == null) {
-            sb.append("Приют: загрузка из сети…");
-        } else {
-            sb.append(shelter.getName()).append(" · ").append(shelter.getType())
-                    .append("\n").append(shelter.getAddress())
-                    .append("\n").append(shelter.getPhone())
-                    .append(", ").append(shelter.getWorkingHours())
-                    .append("\n(из NetworkApi)");
-        }
-        sb.append("\n\n");
-        if (reviews == null) {
-            sb.append("Отзывы: загрузка из базы…");
-        } else if (reviews.isEmpty()) {
-            sb.append("Отзывов пока нет (из Room)");
-        } else {
-            float sum = 0;
-            for (Review r : reviews) {
-                sum += r.getRating();
-            }
-            sb.append(String.format(Locale.getDefault(), "Рейтинг %.1f · отзывов: %d (из Room)",
-                    sum / reviews.size(), reviews.size()));
-            for (Review r : reviews) {
-                sb.append("\n• ").append(r.getAuthor()).append(": ").append(r.getText());
+    public void toggleQuickFilter(String filter) {
+        String current = catalogQuickFilter.getValue();
+        catalogQuickFilter.setValue(filter.equals(current) ? QUICK_NONE : filter);
+    }
+
+    public void setCatalogQuery(String query) {
+        catalogQuery.setValue(query == null ? "" : query);
+    }
+
+    // ---------- Режим сравнения 2 пород ----------
+
+    public void toggleCompareMode() {
+        boolean next = !Boolean.TRUE.equals(compareMode.getValue());
+        compareMode.setValue(next);
+        compareSelected.setValue(Collections.emptyList());
+    }
+
+    public void cancelCompareMode() {
+        compareMode.setValue(false);
+        compareSelected.setValue(Collections.emptyList());
+    }
+
+    public void startCompareWith(Breed first) {
+        if (first == null) return;
+        compareMode.setValue(true);
+        compareSelected.setValue(Collections.singletonList(first));
+    }
+
+    /** Возвращает true, если набрались 2 породы и пора открывать экран сравнения. */
+    public boolean pickForCompare(Breed breed) {
+        List<Breed> cur = compareSelected.getValue();
+        List<Breed> list = cur == null ? new ArrayList<>() : new ArrayList<>(cur);
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).getId().equals(breed.getId())) {
+                list.remove(i);
+                compareSelected.setValue(list);
+                return false;
             }
         }
-        shelterDetails.setValue(sb.toString());
+        list.add(breed);
+        if (list.size() >= 2) {
+            compareFirst = list.get(0);
+            compareSecond = list.get(1);
+            compareMode.setValue(false);
+            compareSelected.setValue(Collections.emptyList());
+            return true;
+        }
+        compareSelected.setValue(list);
+        return false;
     }
 
-    // ---------- профиль ----------
+    public int getEncounterCountFor(String breedName) {
+        return countEncountersByBreed(encountersFromDb.getValue())
+                .getOrDefault(normalize(breedName), 0);
+    }
 
-    public void loadProfile() {
-        runInBackground(() -> {
-            User user = getProfileUseCase.execute();
-            currentUser.postValue(user);
-            if (user == null) {
-                return "Вы в режиме гостя — профиля нет";
+    private void combineCatalog() {
+        List<Breed> network = breedsFromNetwork.getValue();
+        List<BreedCollectionEntry> entries = collectionFromDb.getValue();
+        List<Encounter> encounters = encountersFromDb.getValue();
+        String category = catalogCategory.getValue();
+        String quick = catalogQuickFilter.getValue();
+        String rawQuery = catalogQuery.getValue();
+        String query = rawQuery == null ? "" : rawQuery.trim().toLowerCase(Locale.ROOT);
+
+        Map<String, BreedCollectionEntry> entryMap = new HashMap<>();
+        if (entries != null) {
+            for (BreedCollectionEntry e : entries) {
+                entryMap.put(normalize(e.getBreedName()), e);
             }
-            return "Профиль (из SharedPreferences):\nИмя: " + user.getName()
-                    + "\nПочта: " + user.getEmail() + "\nUID: " + user.getId();
-        });
-    }
+        }
+        Map<String, Integer> encounterCounts = countEncountersByBreed(encounters);
 
-    /** У гостя кнопка ведёт на вход, у пользователя — выход из аккаунта. */
-    public void logout() {
-        logoutUseCase.execute();
-        currentUser.setValue(null);
-        loggedOut.setValue(true);
-    }
-
-    /** Показывает «Загрузка…», выполняет работу в фоне и кладёт ответ в LiveData. */
-    private void runInBackground(Supplier<String> task) {
-        log.setValue("Загрузка…");
-        executor.execute(() -> {
-            try {
-                log.postValue(task.get());
-            } catch (DataException e) {
-                // Retrofit не достучался до сервера или ответ битый — показываем причину
-                log.postValue("Ошибка: " + e.getMessage());
+        Set<String> compareIds = new HashSet<>();
+        List<Breed> selectedList = compareSelected.getValue();
+        if (selectedList != null) {
+            for (Breed b : selectedList) {
+                compareIds.add(b.getId());
             }
-        });
-    }
+        }
 
-    /** Каталог приютов: все места из сети, без дублей. Чип породы — lastBreed. */
-    public void loadCatalog() {
-        executor.execute(() -> {
-            LinkedHashMap<String, Shelter> map = new LinkedHashMap<>();
-            String[] breeds = new String[]{"Шпиц", "Лабрадор", "Мейн-кун", lastBreed};
-            try {
-                for (String breed : breeds) {
-                    if (breed == null || breed.isEmpty()) {
-                        continue;
-                    }
-                    for (Shelter shelter : getSheltersByBreedUseCase.execute(breed)) {
-                        map.put(shelter.getId(), shelter);
-                    }
+        List<Breed> source = new ArrayList<>();
+        Set<String> knownNames = new HashSet<>();
+        if (network != null) {
+            for (Breed breed : network) {
+                source.add(breed);
+                knownNames.add(normalize(breed.getName()));
+            }
+        }
+        // Если в коллекции есть порода вне сетевого каталога — тоже показываем в личных вкладках
+        boolean personalCategory = CATEGORY_COLLECTION.equals(category)
+                || CATEGORY_WANT.equals(category)
+                || CATEGORY_PET.equals(category);
+        if (personalCategory && entries != null) {
+            for (BreedCollectionEntry e : entries) {
+                String key = normalize(e.getBreedName());
+                if (!knownNames.contains(key)) {
+                    source.add(new Breed("local-" + key, "", e.getBreedName(), e.getBreedName(),
+                            "Питомец", "", "", 0, "", "", 0, "", "", "", "", false));
+                    knownNames.add(key);
                 }
-                shelters.postValue(new ArrayList<>(map.values()));
-            } catch (DataException e) {
-                screenMessage.postValue(e.getMessage());
             }
-        });
+        }
+
+        List<BreedCatalogItem> result = new ArrayList<>();
+        for (Breed breed : source) {
+            String key = normalize(breed.getName());
+            BreedCollectionEntry entry = entryMap.get(key);
+            String status = entry == null ? "" : entry.getStatus();
+            int count = encounterCounts.getOrDefault(key, 0);
+
+            if (!matchesCategory(breed, status, count, category)) {
+                continue;
+            }
+            if (QUICK_SMALL.equals(quick) && (breed.getWeightMaxKg() <= 0 || breed.getWeightMaxKg() > 10.0)) {
+                continue;
+            }
+            if (QUICK_LONGLIFE.equals(quick) && breed.getLifeMaxYears() < 15) {
+                continue;
+            }
+            if (!query.isEmpty() && !matchesQuery(breed, query)) {
+                continue;
+            }
+            result.add(new BreedCatalogItem(breed, status, count,
+                    compareIds.contains(breed.getId())));
+        }
+        catalogItems.setValue(result);
     }
 
-    /** Экран «Определяем породу…», затем карточка или экран ошибки. */
+    private boolean matchesCategory(Breed breed, String status, int count, String category) {
+        if (category == null || CATEGORY_ALL.equals(category)) {
+            return true;
+        }
+        if (CATEGORY_COLLECTION.equals(category)) {
+            return !status.isEmpty() || count > 0;
+        }
+        if (CATEGORY_WANT.equals(category)) {
+            return BreedCollectionEntry.STATUS_WANT.equals(status);
+        }
+        if (CATEGORY_PET.equals(category)) {
+            return BreedCollectionEntry.STATUS_PET.equals(status);
+        }
+        String species = breed.getSpecies().toLowerCase(Locale.ROOT);
+        if (CATEGORY_DOG.equals(category)) {
+            return species.contains("собак");
+        }
+        if (CATEGORY_CAT.equals(category)) {
+            return species.contains("кош");
+        }
+        return true;
+    }
+
+    private boolean matchesQuery(Breed breed, String query) {
+        return breed.getName().toLowerCase(Locale.ROOT).contains(query)
+                || breed.getEnglishName().toLowerCase(Locale.ROOT).contains(query)
+                || breed.getTemperament().toLowerCase(Locale.ROOT).contains(query)
+                || breed.getBreedGroup().toLowerCase(Locale.ROOT).contains(query);
+    }
+
+    // ---------- Распознавание TFLite + Карточка породы ----------
+
     public void startRecognition() {
-        encounterSaved = false;
-        recognition.setValue(null);
+        int reqId = recognitionRequestSeq.incrementAndGet();
+        encounterSaved.setValue(false);
+        recognitionResult.setValue(null);
         recognitionFailed.setValue(false);
+        fromRecognition.setValue(true);
+        activeConfidence.setValue(-1f);
+        activeAlternatives.setValue(Collections.emptyList());
         breedArticle.setValue(null);
         breedArticleStatus.setValue("loading");
+
         String path = photoPath;
         executor.execute(() -> {
             RecognitionResult result = recognizeBreedUseCase.execute(path);
+            if (reqId != recognitionRequestSeq.get()) {
+                return;
+            }
             if (result == null || result.getBreedName() == null || result.getBreedName().isEmpty()) {
                 recognitionFailed.postValue(true);
                 return;
             }
-            lastBreed = result.getBreedName();
-            recognition.postValue(result);
-            try {
-                BreedArticle article = getBreedArticleUseCase.execute(lastBreed);
-                breedArticle.postValue(article);
-                breedArticleStatus.postValue(article == null ? "missing" : "ready");
-            } catch (DataException e) {
-                breedArticle.postValue(null);
-                breedArticleStatus.postValue("offline");
-            }
+            selectedBreedName.postValue(result.getBreedName());
+            activeConfidence.postValue(result.getConfidence());
+            activeAlternatives.postValue(result.getAlternatives());
+            recognitionResult.postValue(result);
             recognitionFailed.postValue(false);
+            loadWikipediaArticle(result.getBreedName());
         });
     }
 
-    public void openShelter(String shelterId) {
-        shelterFromNetwork.postValue(null);
-        reviewsFromDb.postValue(null);
-        pets.postValue(null);
-        executor.execute(() -> {
-            try {
-                shelterFromNetwork.postValue(getShelterDetailsUseCase.execute(shelterId));
-            } catch (DataException e) {
-                screenMessage.postValue(e.getMessage());
-            }
-        });
-        executor.execute(() -> {
-            reviewsFromDb.postValue(getReviewsByShelterUseCase.execute(shelterId));
-            pets.postValue(getPetsByShelterUseCase.execute(shelterId));
-        });
-    }
-
-    public void loadEncounters() {
-        executor.execute(() -> {
-            List<Encounter> list = new ArrayList<>(getEncountersUseCase.execute());
-            list.sort((a, b) -> Long.compare(b.getDateMillis(), a.getDateMillis()));
-            encounters.postValue(list);
-        });
-    }
-
-    public void saveCurrentEncounter() {
-        if (encounterSaved) {
-            screenMessage.postValue("saved:" + System.nanoTime());
+    public void openBreedFromCatalog(String breedName) {
+        if (breedName == null || breedName.trim().isEmpty()) {
             return;
         }
-        encounterSaved = true;
-        String path = photoPath;
-        executor.execute(() -> {
-            Encounter encounter = new Encounter(UUID.randomUUID().toString(), lastBreed,
-                    path == null ? "" : path, System.currentTimeMillis(), "");
-            if (!saveEncounterUseCase.execute(encounter)) {
-                encounterSaved = false;
-                screenMessage.postValue("guest-save:" + System.nanoTime());
-                return;
-            }
-            photoPath = "";
-            screenMessage.postValue("saved:" + System.nanoTime());
-            List<Encounter> list = new ArrayList<>(getEncountersUseCase.execute());
-            list.sort((a, b) -> Long.compare(b.getDateMillis(), a.getDateMillis()));
-            encounters.postValue(list);
-        });
+        fromRecognition.setValue(false);
+        encounterSaved.setValue(false);
+        activeConfidence.setValue(-1f);
+        activeAlternatives.setValue(Collections.emptyList());
+        selectedBreedName.setValue(breedName.trim());
+        breedArticle.setValue(null);
+        breedArticleStatus.setValue("loading");
+        loadWikipediaArticle(breedName.trim());
     }
 
-    public void submitReview(String shelterId, String text) {
-        executor.execute(() -> {
-            User user = getProfileUseCase.execute();
-            if (user == null) {
-                screenMessage.postValue("guest-review:" + System.nanoTime());
-                return;
-            }
-            Review review = new Review(UUID.randomUUID().toString(), shelterId, user.getName(), 5,
-                    text, System.currentTimeMillis());
-            if (!addReviewUseCase.execute(review)) {
-                screenMessage.postValue("guest-review:" + System.nanoTime());
-                return;
-            }
-            reviewsFromDb.postValue(getReviewsByShelterUseCase.execute(shelterId));
-            countMyReviews(user);
-        });
-    }
-
-    public void refreshProfile() {
-        executor.execute(() -> {
-            User user = getProfileUseCase.execute();
-            currentUser.postValue(user);
-            List<Encounter> list = new ArrayList<>(getEncountersUseCase.execute());
-            list.sort((a, b) -> Long.compare(b.getDateMillis(), a.getDateMillis()));
-            encounters.postValue(list);
-            countMyReviews(user);
-        });
-    }
-
-    private void countMyReviews(User user) {
-        if (user == null) {
-            myReviewCount.postValue(0);
+    public void selectRecognitionAlternative(RecognitionResult chosen) {
+        if (chosen == null || chosen.getBreedName() == null || chosen.getBreedName().isEmpty()) {
             return;
         }
-        int count = 0;
-        for (String id : new String[]{"s1", "s2", "s3"}) {
-            for (Review review : getReviewsByShelterUseCase.execute(id)) {
-                if (user.getName() != null && user.getName().equals(review.getAuthor())) {
-                    count++;
+        RecognitionResult primary = recognitionResult.getValue();
+        List<RecognitionResult> newAlts = new ArrayList<>();
+        if (primary != null) {
+            if (!primary.getBreedName().equalsIgnoreCase(chosen.getBreedName())) {
+                newAlts.add(new RecognitionResult(primary.getBreedName(), primary.getConfidence()));
+            }
+            for (RecognitionResult alt : primary.getAlternatives()) {
+                if (!alt.getBreedName().equalsIgnoreCase(chosen.getBreedName())) {
+                    newAlts.add(alt);
                 }
             }
         }
-        myReviewCount.postValue(count);
+        encounterSaved.setValue(false);
+        selectedBreedName.setValue(chosen.getBreedName());
+        activeConfidence.setValue(chosen.getConfidence());
+        activeAlternatives.setValue(newAlts);
+        breedArticle.setValue(null);
+        breedArticleStatus.setValue("loading");
+        loadWikipediaArticle(chosen.getBreedName());
+    }
+
+    private void loadWikipediaArticle(String breedName) {
+        int reqId = articleRequestSeq.incrementAndGet();
+        executor.execute(() -> {
+            try {
+                BreedArticle article = getBreedArticleUseCase.execute(breedName);
+                if (reqId != articleRequestSeq.get()) return;
+                breedArticle.postValue(article);
+                breedArticleStatus.postValue(article == null ? "missing" : "ready");
+            } catch (DataException e) {
+                if (reqId != articleRequestSeq.get()) return;
+                breedArticle.postValue(null);
+                breedArticleStatus.postValue("offline");
+            }
+        });
+    }
+
+    private void combineBreedDetail() {
+        String name = selectedBreedName.getValue();
+        if (name == null || name.isEmpty()) {
+            return;
+        }
+        String key = normalize(name);
+        Breed matched = null;
+        List<Breed> network = breedsFromNetwork.getValue();
+        if (network != null) {
+            for (Breed b : network) {
+                if (normalize(b.getName()).equals(key) || normalize(b.getEnglishName()).equals(key)) {
+                    matched = b;
+                    break;
+                }
+            }
+        }
+        String status = "";
+        List<BreedCollectionEntry> entries = collectionFromDb.getValue();
+        if (entries != null) {
+            for (BreedCollectionEntry e : entries) {
+                if (normalize(e.getBreedName()).equals(key)) {
+                    status = e.getStatus();
+                    break;
+                }
+            }
+        }
+        int count = countEncountersByBreed(encountersFromDb.getValue()).getOrDefault(key, 0);
+        Float conf = activeConfidence.getValue();
+        breedDetailState.setValue(new BreedDetailState(
+                name,
+                conf == null ? -1f : conf,
+                activeAlternatives.getValue(),
+                matched,
+                breedArticle.getValue(),
+                breedArticleStatus.getValue(),
+                status,
+                count,
+                Boolean.TRUE.equals(fromRecognition.getValue()),
+                Boolean.TRUE.equals(encounterSaved.getValue()),
+                photoPath));
+    }
+
+    // ---------- Статусы в Room ----------
+
+    public void setBreedStatus(String breedName, String targetStatus) {
+        if (breedName == null || breedName.trim().isEmpty()) return;
+        executor.execute(() -> {
+            String next = setBreedStatusUseCase.execute(breedName, targetStatus);
+            if (next == null) {
+                uiEvent.postValue("guest-collection");
+                return;
+            }
+            collectionFromDb.postValue(getBreedCollectionUseCase.execute());
+            if (BreedCollectionEntry.STATUS_WANT.equals(next)) {
+                uiEvent.postValue("status-want");
+            } else if (BreedCollectionEntry.STATUS_PET.equals(next)) {
+                uiEvent.postValue("status-pet");
+            } else {
+                uiEvent.postValue("status-cleared");
+            }
+        });
+    }
+
+    // ---------- Альбом встреч (Room) ----------
+
+    public void setAlbumSort(String sort) {
+        albumSort.setValue(sort == null ? SORT_NEWEST : sort);
+    }
+
+    public void refreshLocalData() {
+        executor.execute(() -> {
+            User user = getProfileUseCase.execute();
+            currentUser.postValue(user);
+            encountersFromDb.postValue(getEncountersUseCase.execute());
+            collectionFromDb.postValue(getBreedCollectionUseCase.execute());
+        });
+    }
+
+    public void saveCurrentEncounter(String petName, String location, String note) {
+        if (Boolean.TRUE.equals(encounterSaved.getValue())) {
+            uiEvent.postValue("encounter-saved");
+            return;
+        }
+        String breedName = selectedBreedName.getValue();
+        String path = photoPath;
+        if (breedName == null || breedName.isEmpty()) return;
+        encounterSaved.setValue(true);
+        executor.execute(() -> {
+            Encounter encounter = new Encounter(
+                    UUID.randomUUID().toString(),
+                    breedName,
+                    path == null ? "" : path,
+                    System.currentTimeMillis(),
+                    petName == null ? "" : petName.trim(),
+                    location == null ? "" : location.trim(),
+                    note == null ? "" : note.trim());
+            if (!saveEncounterUseCase.execute(encounter)) {
+                encounterSaved.postValue(false);
+                uiEvent.postValue("guest-save");
+                return;
+            }
+            encountersFromDb.postValue(getEncountersUseCase.execute());
+            uiEvent.postValue("encounter-saved");
+        });
+    }
+
+    public void updateEncounterDetails(String encounterId, String petName, String location, String note) {
+        executor.execute(() -> {
+            if (updateEncounterDetailsUseCase.execute(encounterId, petName, location, note)) {
+                encountersFromDb.postValue(getEncountersUseCase.execute());
+                uiEvent.postValue("note-saved");
+            }
+        });
+    }
+
+    public void deleteEncounter(String encounterId) {
+        executor.execute(() -> {
+            if (deleteEncounterUseCase.execute(encounterId)) {
+                encountersFromDb.postValue(getEncountersUseCase.execute());
+                uiEvent.postValue("encounter-deleted");
+            }
+        });
+    }
+
+    public Encounter findEncounterById(String encounterId) {
+        List<Encounter> list = encountersFromDb.getValue();
+        if (list == null || encounterId == null) return null;
+        for (Encounter e : list) {
+            if (encounterId.equals(e.getId())) return e;
+        }
+        return null;
+    }
+
+    private void combineEncounters() {
+        List<Encounter> raw = encountersFromDb.getValue();
+        List<Encounter> copy = raw == null ? new ArrayList<>() : new ArrayList<>(raw);
+        String sort = albumSort.getValue();
+        if (SORT_OLDEST.equals(sort)) {
+            copy.sort(Comparator.comparingLong(Encounter::getDateMillis));
+        } else if (SORT_NAME.equals(sort)) {
+            copy.sort((a, b) -> {
+                String n1 = a.getBreedName() == null ? "" : a.getBreedName();
+                String n2 = b.getBreedName() == null ? "" : b.getBreedName();
+                return n1.compareToIgnoreCase(n2);
+            });
+        } else {
+            copy.sort((a, b) -> Long.compare(b.getDateMillis(), a.getDateMillis()));
+        }
+        sortedEncounters.setValue(copy);
+    }
+
+    // ---------- Профиль ----------
+
+    public void updateProfileName(String newName) {
+        executor.execute(() -> {
+            AuthResult result = updateProfileNameUseCase.execute(newName);
+            if (result.isSuccess()) {
+                currentUser.postValue(result.getUser());
+                uiEvent.postValue("profile-updated");
+            } else {
+                uiEvent.postValue("error:" + result.getErrorMessage());
+            }
+        });
+    }
+
+    public void logout() {
+        logoutUseCase.execute();
+        currentUser.setValue(null);
+        encountersFromDb.setValue(Collections.emptyList());
+        collectionFromDb.setValue(Collections.emptyList());
+        loggedOut.setValue(true);
+    }
+
+    public static int countUniqueBreeds(List<Encounter> encounters) {
+        if (encounters == null || encounters.isEmpty()) return 0;
+        Set<String> unique = new HashSet<>();
+        for (Encounter e : encounters) {
+            if (e.getBreedName() != null && !e.getBreedName().trim().isEmpty()) {
+                unique.add(normalize(e.getBreedName()));
+            }
+        }
+        return unique.size();
+    }
+
+    private static Map<String, Integer> countEncountersByBreed(List<Encounter> encounters) {
+        Map<String, Integer> counts = new HashMap<>();
+        if (encounters == null) return counts;
+        for (Encounter e : encounters) {
+            String key = normalize(e.getBreedName());
+            if (!key.isEmpty()) {
+                counts.put(key, counts.getOrDefault(key, 0) + 1);
+            }
+        }
+        return counts;
+    }
+
+    private static String normalize(String value) {
+        return value == null ? "" : value.trim().toLowerCase(Locale.ROOT);
     }
 
     @Override

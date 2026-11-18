@@ -14,24 +14,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <!-- Шапка с фото -->
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="280dp"
+                android:layout_height="296dp"
                 android:background="@color/colorAccentLight">
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="88dp"
-                    android:background="@color/colorPrimary" />
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="52dp"
-                    android:adjustViewBounds="true"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/ink_drips" />
 
                 <ImageView
                     android:id="@+id/imageBreed"
@@ -53,8 +40,8 @@
 
                 <ImageButton
                     android:id="@+id/buttonBack"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
                     android:layout_marginStart="20dp"
                     android:layout_marginTop="8dp"
                     android:background="@drawable/bg_circle_white"
@@ -76,32 +63,51 @@
                 android:paddingStart="20dp"
                 android:paddingTop="24dp"
                 android:paddingEnd="20dp"
-                android:paddingBottom="160dp">
+                android:paddingBottom="132dp">
 
+                <!-- Название + уверенность / вид -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/textBreedName"
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:textColor="@color/colorTextPrimary"
-                        android:textFontWeight="900"
-                        android:textSize="30sp"
-                        android:textStyle="bold" />
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/textBreedName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textFontWeight="900"
+                            android:textSize="26sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/textEnglishName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textFontWeight="600"
+                            android:textSize="13sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
 
                     <LinearLayout
+                        android:id="@+id/layoutConfidence"
                         android:layout_width="wrap_content"
                         android:layout_height="36dp"
+                        android:layout_marginStart="8dp"
                         android:background="@drawable/bg_confidence"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="6dp">
+                        android:paddingStart="12dp"
+                        android:paddingEnd="6dp"
+                        android:visibility="gone">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -115,47 +121,173 @@
                             android:id="@+id/textConfidence"
                             android:layout_width="wrap_content"
                             android:layout_height="26dp"
-                            android:layout_marginStart="8dp"
+                            android:layout_marginStart="6dp"
                             android:background="@drawable/bg_confidence_value"
                             android:gravity="center"
                             android:paddingStart="10dp"
                             android:paddingEnd="10dp"
                             android:textColor="@color/white"
                             android:textFontWeight="800"
-                            android:textSize="14sp" />
+                            android:textSize="13sp" />
                     </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/textSpeciesChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_chip_accent"
+                        android:gravity="center"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textFontWeight="800"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
                 </LinearLayout>
 
+                <!-- Бейдж встреч из Room -->
+                <TextView
+                    android:id="@+id/textEncounterBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_badge_success"
+                    android:gravity="center"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:textColor="@color/white"
+                    android:textFontWeight="800"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <!-- Похожие варианты TFLite -->
                 <LinearLayout
+                    android:id="@+id/layoutAlternatives"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:background="@drawable/bg_card"
+                    android:layout_marginTop="12dp"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:visibility="gone">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/breed_about"
+                        android:text="@string/breed_alternatives"
                         android:textColor="@color/colorTextSecondary"
                         android:textFontWeight="700"
                         android:textSize="12sp" />
 
-                    <TextView
-                        android:id="@+id/textCharacter"
+                    <LinearLayout
+                        android:id="@+id/containerAlternatives"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:textColor="@color/colorTextPrimary"
-                        android:textFontWeight="700"
-                        android:textSize="15sp" />
+                        android:orientation="horizontal" />
                 </LinearLayout>
 
+                <!-- 3 реальные метрики из TheDogAPI / TheCatAPI -->
                 <LinearLayout
+                    android:id="@+id/layoutMetrics"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/breed_metric_weight"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textFontWeight="700"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/textWeight"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textFontWeight="800"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/breed_metric_height"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textFontWeight="700"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/textHeight"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textFontWeight="800"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/breed_metric_life"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textFontWeight="700"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/textLifeSpan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textFontWeight="800"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Характер, группа и происхождение из API -->
+                <LinearLayout
+                    android:id="@+id/cardCatalogInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
                     android:background="@drawable/bg_card"
                     android:orientation="vertical"
                     android:padding="16dp"
@@ -164,48 +296,148 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/breed_care"
+                        android:text="@string/breed_character"
                         android:textColor="@color/colorTextSecondary"
                         android:textFontWeight="700"
                         android:textSize="12sp" />
 
                     <TextView
-                        android:id="@+id/textCare"
+                        android:id="@+id/textTemperament"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textFontWeight="800"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/textGroupOrigin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="@color/colorTextSecondary"
+                        android:textFontWeight="600"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Статья из русской Википедии (с откатом на описание API) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/textWikiHeader"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/breed_about_wiki"
+                        android:textColor="@color/colorTextSecondary"
+                        android:textFontWeight="700"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/textWiki"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:lineSpacingExtra="2dp"
+                        android:lineSpacingExtra="3dp"
                         android:textColor="@color/colorTextPrimary"
                         android:textFontWeight="600"
                         android:textSize="14sp" />
+                </LinearLayout>
+
+                <!-- Личная коллекция в Room: статус -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/breed_collection_title"
+                        android:textColor="@color/colorTextSecondary"
+                        android:textFontWeight="700"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/buttonStatusWant"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_chip_outline"
+                            android:gravity="center"
+                            android:text="@string/breed_status_want"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textFontWeight="800"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/buttonStatusPet"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_chip_outline"
+                            android:gravity="center"
+                            android:text="@string/breed_status_pet"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textFontWeight="800"
+                            android:textSize="13sp" />
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
 
+    <!-- Нижняя панель действий -->
     <LinearLayout
+        android:id="@+id/bottomActions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
+        android:background="@color/colorBackground"
         android:orientation="vertical"
         android:paddingStart="20dp"
+        android:paddingTop="10dp"
         android:paddingEnd="20dp"
-        android:paddingBottom="40dp">
+        android:paddingBottom="24dp">
 
         <Button
             android:id="@+id/buttonSave"
-            style="@style/Widget.Lapka.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/breed_save" />
+
+        <Button
+            android:id="@+id/buttonCompareBreed"
+            style="@style/Widget.Lapka.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/breed_compare_action"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/textSaveMessage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:gravity="center"
-            android:textColor="@color/colorTextSecondary"
+            android:textColor="@color/colorError"
+            android:textFontWeight="700"
             android:textSize="13sp"
             android:visibility="gone" />
     </LinearLayout>

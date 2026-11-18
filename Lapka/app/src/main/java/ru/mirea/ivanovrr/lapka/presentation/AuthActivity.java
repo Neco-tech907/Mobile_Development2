@@ -3,6 +3,7 @@ package ru.mirea.ivanovrr.lapka.presentation;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -10,20 +11,25 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 import ru.mirea.ivanovrr.lapka.R;
 
 /**
- * Стартовый экран по макетам 02 «Вход» и 03 «Регистрация».
+ * Экран входа, регистрации и сброса пароля.
  * Activity только рисует состояние из AuthViewModel и передаёт ей нажатия.
- * Use case'ов, потоков и Firebase здесь нет.
  */
 public class AuthActivity extends AppCompatActivity {
 
@@ -58,10 +64,15 @@ public class AuthActivity extends AppCompatActivity {
 
         vm = new ViewModelProvider(this, new ViewModelFactory(this)).get(AuthViewModel.class);
 
-        // шапка тёмная — значки статус-бара делаем светлыми
-        EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT));
+        EdgeToEdge.enable(this, SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
         setContentView(R.layout.activity_auth);
-        InkHeader.applyInsets(findViewById(R.id.main), findViewById(R.id.header));
+        View root = findViewById(R.id.main);
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
+            return insets;
+        });
 
         textTitle = findViewById(R.id.textTitle);
         textSubtitle = findViewById(R.id.textSubtitle);
@@ -82,23 +93,33 @@ public class AuthActivity extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBar);
         textViewStatus = findViewById(R.id.textViewStatus);
 
-        // --- подписки на LiveData: экран просто отражает состояние ViewModel ---
         vm.getRegisterMode().observe(this, this::showRegisterMode);
         vm.getLoading().observe(this, this::showLoading);
         vm.getError().observe(this, message -> {
-            textViewStatus.setText(message);
-            textViewStatus.setVisibility(TextUtils.isEmpty(message) ? View.GONE : View.VISIBLE);
+            if (!TextUtils.isEmpty(message)) {
+                textViewStatus.setTextColor(getColor(R.color.colorError));
+                textViewStatus.setText(message);
+                textViewStatus.setVisibility(View.VISIBLE);
+            } else if (TextUtils.isEmpty(vm.getInfoMessage().getValue())) {
+                textViewStatus.setVisibility(View.GONE);
+            }
+        });
+        vm.getInfoMessage().observe(this, message -> {
+            if (!TextUtils.isEmpty(message)) {
+                textViewStatus.setTextColor(getColor(R.color.colorSuccess));
+                textViewStatus.setText(message);
+                textViewStatus.setVisibility(View.VISIBLE);
+            } else if (TextUtils.isEmpty(vm.getError().getValue())) {
+                textViewStatus.setVisibility(View.GONE);
+            }
         });
         vm.getSignedInUser().observe(this, user -> {
             if (user == null) {
                 return;
             }
-            Toast.makeText(this, getString(R.string.auth_welcome, user.getName()),
-                    Toast.LENGTH_SHORT).show();
-            openMain();
+            openMain(getString(R.string.auth_welcome, user.getName()));
         });
 
-        // --- нажатия уходят во ViewModel ---
         buttonLogin.setOnClickListener(v -> vm.login(
                 editTextEmail.getText().toString(),
                 editTextPassword.getText().toString()));
@@ -112,9 +133,9 @@ public class AuthActivity extends AppCompatActivity {
         buttonCreateAccount.setOnClickListener(v -> vm.setRegisterMode(true));
         textToLogin.setOnClickListener(v -> vm.setRegisterMode(false));
         buttonBack.setOnClickListener(v -> vm.setRegisterMode(false));
-        buttonGuest.setOnClickListener(v -> openMain());
+        buttonGuest.setOnClickListener(v -> openMain(null));
+        textForgot.setOnClickListener(v -> openResetPasswordDialog());
 
-        // системная «назад» в режиме регистрации возвращает к входу
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -127,7 +148,6 @@ public class AuthActivity extends AppCompatActivity {
             }
         });
 
-        // если Firebase помнит сессию, сработает наблюдатель signedInUser
         if (savedInstanceState == null) {
             vm.checkSession();
             if (getIntent().getBooleanExtra(EXTRA_REGISTER, false)) {
@@ -136,7 +156,25 @@ public class AuthActivity extends AppCompatActivity {
         }
     }
 
-    /** Переключает экран между макетом «Вход» и макетом «Регистрация». */
+    private void openResetPasswordDialog() {
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_input, null);
+        TextInputLayout inputLayout = dialogView.findViewById(R.id.inputLayout);
+        TextInputEditText editInput = dialogView.findViewById(R.id.editInput);
+        inputLayout.setHint(getString(R.string.auth_email_hint));
+        editInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        editInput.setText(editTextEmail.getText());
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.auth_reset_title)
+                .setView(dialogView)
+                .setNegativeButton(R.string.dialog_cancel, null)
+                .setPositiveButton(R.string.auth_reset_send, (dialog, which) -> {
+                    String email = editInput.getText() == null ? "" : editInput.getText().toString();
+                    vm.resetPassword(email);
+                })
+                .show();
+    }
+
     private void showRegisterMode(Boolean enabled) {
         boolean register = Boolean.TRUE.equals(enabled);
         int registerOnly = register ? View.VISIBLE : View.GONE;
@@ -155,7 +193,6 @@ public class AuthActivity extends AppCompatActivity {
         buttonLogin.setVisibility(loginOnly);
         buttonCreateAccount.setVisibility(loginOnly);
         buttonGuest.setVisibility(loginOnly);
-        imageLogo.setVisibility(loginOnly);
         textForgot.setVisibility(loginOnly);
     }
 
@@ -166,10 +203,15 @@ public class AuthActivity extends AppCompatActivity {
         buttonRegister.setEnabled(!loading);
         buttonCreateAccount.setEnabled(!loading);
         buttonGuest.setEnabled(!loading);
+        textForgot.setEnabled(!loading);
     }
 
-    private void openMain() {
-        startActivity(new Intent(this, MainActivity.class));
+    private void openMain(String welcomeMessage) {
+        Intent intent = new Intent(this, MainActivity.class);
+        if (welcomeMessage != null && !welcomeMessage.isEmpty()) {
+            intent.putExtra(MainActivity.EXTRA_WELCOME_MESSAGE, welcomeMessage);
+        }
+        startActivity(intent);
         finish();
     }
 }

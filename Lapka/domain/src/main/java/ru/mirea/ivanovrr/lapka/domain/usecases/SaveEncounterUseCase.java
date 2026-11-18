@@ -1,6 +1,7 @@
 package ru.mirea.ivanovrr.lapka.domain.usecases;
 
 import ru.mirea.ivanovrr.lapka.domain.models.Encounter;
+import ru.mirea.ivanovrr.lapka.domain.models.User;
 import ru.mirea.ivanovrr.lapka.domain.repository.AuthRepository;
 import ru.mirea.ivanovrr.lapka.domain.repository.EncounterRepository;
 
@@ -16,13 +17,14 @@ public class SaveEncounterUseCase {
     }
 
     public boolean execute(Encounter encounter) {
-        if (authRepository.getCurrentUser() == null) {
+        User user = authRepository.getCurrentUser();
+        if (user == null) {
             return false;
         }
         if (encounter == null || encounter.getBreedName() == null
                 || encounter.getBreedName().trim().isEmpty()) {
             return false;
         }
-        return encounterRepository.saveEncounter(encounter);
+        return encounterRepository.saveEncounter(user.getId(), encounter);
     }
 }

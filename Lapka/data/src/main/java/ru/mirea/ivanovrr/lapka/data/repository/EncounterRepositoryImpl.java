@@ -28,25 +28,32 @@ public class EncounterRepositoryImpl implements EncounterRepository {
     }
 
     @Override
-    public boolean saveEncounter(Encounter encounter) {
+    public boolean saveEncounter(String userId, Encounter encounter) {
         String storedPath = keepPhoto(encounter);
         Encounter stored = new Encounter(encounter.getId(), encounter.getBreedName(), storedPath,
-                encounter.getDateMillis(), encounter.getNote());
-        return encounterStorage.save(mapToStorage(stored));
+                encounter.getDateMillis(), encounter.getPetName(), encounter.getLocation(),
+                encounter.getNote());
+        return encounterStorage.save(mapToStorage(userId, stored));
     }
 
     @Override
-    public List<Encounter> getEncounters() {
+    public boolean updateEncounterDetails(String userId, String encounterId,
+                                          String petName, String location, String note) {
+        return encounterStorage.updateDetails(encounterId, userId, petName, location, note);
+    }
+
+    @Override
+    public List<Encounter> getEncounters(String userId) {
         List<Encounter> result = new ArrayList<>();
-        for (EncounterEntity entity : encounterStorage.getAll()) {
+        for (EncounterEntity entity : encounterStorage.getByUser(userId)) {
             result.add(mapToDomain(entity));
         }
         return result;
     }
 
     @Override
-    public boolean deleteEncounter(String encounterId) {
-        boolean deleted = encounterStorage.delete(encounterId);
+    public boolean deleteEncounter(String userId, String encounterId) {
+        boolean deleted = encounterStorage.delete(encounterId, userId);
         if (deleted && encounterId != null) {
             File photo = new File(photosDir, encounterId + ".jpg");
             if (photo.isFile()) {
@@ -86,18 +93,28 @@ public class EncounterRepositoryImpl implements EncounterRepository {
         return dest.getAbsolutePath();
     }
 
-    private EncounterEntity mapToStorage(Encounter encounter) {
+    private EncounterEntity mapToStorage(String userId, Encounter encounter) {
         EncounterEntity entity = new EncounterEntity();
         entity.id = encounter.getId();
+        entity.userId = userId == null ? "" : userId;
         entity.breedName = encounter.getBreedName();
         entity.photoUri = encounter.getPhotoUri();
         entity.createdAt = encounter.getDateMillis();
-        entity.note = encounter.getNote();
+        entity.petName = encounter.getPetName() == null ? "" : encounter.getPetName();
+        entity.location = encounter.getLocation() == null ? "" : encounter.getLocation();
+        entity.note = encounter.getNote() == null ? "" : encounter.getNote();
         return entity;
     }
 
     private Encounter mapToDomain(EncounterEntity entity) {
-        return new Encounter(entity.id, entity.breedName, entity.photoUri,
-                entity.createdAt, entity.note);
+        return new Encounter(
+                entity.id,
+                entity.breedName,
+                entity.photoUri,
+                entity.createdAt,
+                entity.petName == null ? "" : entity.petName,
+                entity.location == null ? "" : entity.location,
+                entity.note == null ? "" : entity.note
+        );
     }
 }

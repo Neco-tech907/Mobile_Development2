@@ -16,13 +16,19 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+
+import java.io.File;
 import java.util.List;
 
 import ru.mirea.ivanovrr.lapka.R;
+import ru.mirea.ivanovrr.lapka.domain.models.BreedCollectionEntry;
 import ru.mirea.ivanovrr.lapka.domain.models.Encounter;
 import ru.mirea.ivanovrr.lapka.domain.models.User;
 
-/** Экран 12. Гость видит приглашение войти, пользователь — имя, встречи и выход. */
+/** Профиль: гость видит приглашение войти, пользователь — коллекцию, статусы, настройки и выход. */
 public class ProfileFragment extends Fragment {
 
     @Nullable
@@ -41,10 +47,11 @@ public class ProfileFragment extends Fragment {
         TextView name = view.findViewById(R.id.textName);
         TextView email = view.findViewById(R.id.textEmail);
         TextView encounters = view.findViewById(R.id.textEncounters);
-        TextView reviewCount = view.findViewById(R.id.textReviewCount);
+        TextView wantCount = view.findViewById(R.id.textWantCount);
+        TextView petCount = view.findViewById(R.id.textPetCount);
         TextView create = view.findViewById(R.id.textCreate);
 
-        InkHeader.padTop(view.findViewById(R.id.guestTitle));
+        InkHeader.padTop(guest);
         InkHeader.padTop(userBlock);
 
         String prefix = getString(R.string.profile_no_account) + " ";
@@ -61,32 +68,127 @@ public class ProfileFragment extends Fragment {
         create.setOnClickListener(v -> openAuth(true));
         view.findViewById(R.id.buttonLogout).setOnClickListener(v -> vm.logout());
 
+        view.findViewById(R.id.cardWant).setOnClickListener(v -> {
+            vm.setCatalogCategory(MainViewModel.CATEGORY_WANT);
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openTab(R.id.breedsFragment);
+            }
+        });
+        view.findViewById(R.id.cardPets).setOnClickListener(v -> {
+            vm.setCatalogCategory(MainViewModel.CATEGORY_PET);
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openTab(R.id.breedsFragment);
+            }
+        });
+        view.findViewById(R.id.cardSettings).setOnClickListener(v -> showSettingsDialog(vm));
+
         vm.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
             boolean signedIn = user != null;
             guest.setVisibility(signedIn ? View.GONE : View.VISIBLE);
             userBlock.setVisibility(signedIn ? View.VISIBLE : View.GONE);
             if (getActivity() instanceof MainActivity) {
-                ((MainActivity) getActivity()).setLightStatusBar(signedIn);
+                ((MainActivity) getActivity()).setLightStatusBar(true);
             }
             if (user != null) {
-                showUser(user, name, email);
+                name.setText(user.getName());
+                email.setText(user.getEmail());
             }
         });
-        vm.getEncounters().observe(getViewLifecycleOwner(), list ->
-                encounters.setText(countLabel(list)));
-        vm.getMyReviewCount().observe(getViewLifecycleOwner(), count ->
-                reviewCount.setText(String.valueOf(count == null ? 0 : count)));
-        vm.refreshProfile();
+
+        vm.getSortedEncounters().observe(getViewLifecycleOwner(), list ->
+                encounters.setText(formatStats(list)));
+
+        vm.getCollection().observe(getViewLifecycleOwner(), list -> {
+            int want = 0;
+            int pets = 0;
+            if (list != null) {
+                for (BreedCollectionEntry e : list) {
+                    if (BreedCollectionEntry.STATUS_WANT.equals(e.getStatus())) want++;
+                    else if (BreedCollectionEntry.STATUS_PET.equals(e.getStatus())) pets++;
+                }
+            }
+            wantCount.setText(String.valueOf(want));
+            petCount.setText(String.valueOf(pets));
+        });
+
+        vm.getUiEvent().observe(getViewLifecycleOwner(), event -> {
+            if ("profile-updated".equals(event)) {
+                vm.consumeUiEvent();
+                LapkaToast.show(this, R.string.settings_rename_done);
+            } else if (event != null && event.startsWith("error:")) {
+                vm.consumeUiEvent();
+                LapkaToast.show(this, event.substring(6));
+            }
+        });
+
+        vm.refreshLocalData();
     }
 
-    private void showUser(User user, TextView name, TextView email) {
-        name.setText(user.getName());
-        email.setText(user.getEmail());
+    private void showSettingsDialog(MainViewModel vm) {
+        String[] options = {
+                getString(R.string.settings_rename),
+                getString(R.string.settings_clear_cache),
+                getString(R.string.settings_about)
+        };
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.settings_title)
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        showRenameDialog(vm);
+                    } else if (which == 1) {
+                        int removed = clearTempPhotos();
+                        LapkaToast.show(this, getString(R.string.settings_cache_cleared, removed));
+                    } else {
+                        new MaterialAlertDialogBuilder(requireContext())
+                                .setTitle(R.string.settings_about)
+                                .setMessage(R.string.settings_about_text)
+                                .setPositiveButton(R.string.dialog_ok, null)
+                                .show();
+                    }
+                })
+                .show();
     }
 
-    private String countLabel(List<Encounter> list) {
-        int size = list == null ? 0 : list.size();
-        return getResources().getQuantityString(R.plurals.encounters_count, size, size);
+    private void showRenameDialog(MainViewModel vm) {
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_input, null);
+        TextInputLayout inputLayout = dialogView.findViewById(R.id.inputLayout);
+        TextInputEditText editInput = dialogView.findViewById(R.id.editInput);
+        inputLayout.setHint(getString(R.string.auth_name_hint));
+        User current = vm.getCurrentUser().getValue();
+        if (current != null && current.getName() != null) {
+            editInput.setText(current.getName());
+        }
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.settings_rename_title)
+                .setView(dialogView)
+                .setNegativeButton(R.string.dialog_cancel, null)
+                .setPositiveButton(R.string.breed_save_confirm, (dialog, which) -> {
+                    String newName = editInput.getText() == null ? "" : editInput.getText().toString();
+                    vm.updateProfileName(newName);
+                })
+                .show();
+    }
+
+    private int clearTempPhotos() {
+        File cacheDir = requireContext().getCacheDir();
+        File[] files = cacheDir.listFiles();
+        if (files == null) return 0;
+        int removed = 0;
+        for (File file : files) {
+            if (file.isFile() && file.getName().startsWith("lapka-")
+                    && file.getName().endsWith(".jpg") && file.delete()) {
+                removed++;
+            }
+        }
+        return removed;
+    }
+
+    private String formatStats(List<Encounter> list) {
+        int total = list == null ? 0 : list.size();
+        int unique = MainViewModel.countUniqueBreeds(list);
+        String encLabel = getResources().getQuantityString(R.plurals.encounters_count, total, total);
+        String breedLabel = getResources().getQuantityString(R.plurals.breeds_opened_count, unique, unique);
+        return getString(R.string.profile_stats, encLabel, breedLabel);
     }
 
     private void openAuth(boolean register) {
